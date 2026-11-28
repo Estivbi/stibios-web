@@ -1,7 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import Footer from '../../components/Footer.astro';
-import { Globe, Code2, Shield, ArrowRight } from 'lucide-react';
+import { Globe, Code2, Shield, User, ArrowRight } from 'lucide-react';
 
 const services = [
   {
@@ -33,6 +33,16 @@ const services = [
     description:
       'Garantizo la operatividad continua de tu infraestructura digital con monitorización proactiva, actualizaciones de seguridad y soporte técnico dedicado. Tu negocio nunca se detiene.',
     features: ['Monitorización 24/7', 'Seguridad proactiva', 'Backups diarios', 'Actualizaciones sin riesgo'],
+  },
+  {
+    icon: User,
+    color: 'purple',
+    tag: 'PORTFOLIOS PERSONALES',
+    href: '/servicios/portfolios-personales',
+    title: 'Portfolio Personal a Medida',
+    description:
+      'Para profesionales independientes que necesitan mostrar su trabajo de forma seria: estilistas, ingenieros, creadores, consultores. Nada de plantillas genéricas.',
+    features: ['Diseño a medida', 'Galerías por categoría', 'CV descargable', 'Multilingüe si lo necesitas'],
   },
 ];
 
@@ -106,14 +116,14 @@ const schema = {
       </h1>
       <p class="text-stibios-dim text-lg md:text-xl max-w-2xl mx-auto leading-relaxed">
         Sin agencias intermediarias. Sin plantillas. Hablas directamente con Carolina, la persona que escribe el código.
-        Tres servicios claros para que elijas el que mejor encaja con tu proyecto.
+        Cuatro servicios claros para que elijas el que mejor encaja con tu proyecto.
       </p>
     </div>
   </section>
 
   <!-- Services Cards -->
   <section class="py-16 px-6">
-    <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-8">
+    <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
       {services.map((service) => {
         const c = colorMap[service.color];
         const Icon = service.icon;
