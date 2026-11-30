@@ -62,12 +62,14 @@ const examples = [
     role: "Estilista y directora creativa",
     description: "Portfolio con galerías organizadas por tipo de trabajo (desfiles, editoriales, marcas, artistas) y versión en inglés.",
     url: "https://patriciamoreno.vercel.app/",
+    image: "/img/portfolio-patricia-moreno.webp",
   },
   {
     name: "Alejandro Hernández Fernández",
     role: "Ingeniero de Caminos, Canales y Puertos",
     description: "Portfolio técnico con experiencia, obras ejecutadas con presupuesto y cliente, formación y CV descargable.",
     url: "https://alejandrohf.vercel.app/",
+    image: "/img/portfolio-alejandro-hf.webp",
   },
 ];
 ---
@@ -121,22 +123,32 @@ const examples = [
           href={example.url}
           target="_blank"
           rel="noopener noreferrer"
-          class="group bg-stibios-surface border border-stibios-border hover:border-stibios-purple/50 rounded-2xl p-6 flex flex-col gap-3 transition-all duration-300"
+          class="group bg-stibios-surface border border-stibios-border hover:border-stibios-purple/50 rounded-2xl overflow-hidden flex flex-col transition-all duration-300"
         >
-          <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-lg bg-stibios-purple/10 border border-stibios-purple/20 flex items-center justify-center text-stibios-purple flex-shrink-0">
-              <User size={20} />
-            </div>
-            <div>
-              <h3 class="text-white font-bold">{example.name}</h3>
-              <p class="text-xs font-mono text-stibios-dim">{example.role}</p>
-            </div>
+          <div class="relative aspect-video overflow-hidden border-b border-stibios-border">
+            <img
+              src={example.image}
+              alt={`Captura del portfolio de ${example.name}`}
+              class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+              loading="lazy"
+            />
           </div>
-          <p class="text-stibios-dim text-sm leading-relaxed">{example.description}</p>
-          <span class="mt-auto inline-flex items-center gap-2 text-sm font-bold text-stibios-purple group-hover:text-white transition-colors">
-            Ver portfolio
-            <ExternalLink size={14} />
-          </span>
+          <div class="p-6 flex flex-col gap-3">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-lg bg-stibios-purple/10 border border-stibios-purple/20 flex items-center justify-center text-stibios-purple flex-shrink-0">
+                <User size={20} />
+              </div>
+              <div>
+                <h3 class="text-white font-bold">{example.name}</h3>
+                <p class="text-xs font-mono text-stibios-dim">{example.role}</p>
+              </div>
+            </div>
+            <p class="text-stibios-dim text-sm leading-relaxed">{example.description}</p>
+            <span class="mt-auto inline-flex items-center gap-2 text-sm font-bold text-stibios-purple group-hover:text-white transition-colors">
+              Ver portfolio
+              <ExternalLink size={14} />
+            </span>
+          </div>
         </a>
       ))}
     </div>
