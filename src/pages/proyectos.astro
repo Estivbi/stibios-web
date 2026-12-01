@@ -51,7 +51,7 @@ const projects = [
   {
     name: "finanzas",
     description: "Herramienta de finanzas personales 100% local y privada: une extractos de Revolut, BBVA y Trade Republic en un único mapa financiero sin subir nada a la nube. Código abierto (MIT); instalador de un clic en lista de espera.",
-    url: "https://github.com/Estivbi/finanzas",
+    url: "/proyectos/finanzas",
     status: "live",
     role: "Producto propio · Open Source",
     stack: ["Rust", "React", "TypeScript", "SQLite"],
@@ -100,8 +100,8 @@ const statusLabel: Record<string, string> = {
               {project.url ? (
                 <a
                   href={project.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  target={project.url.startsWith('/') ? undefined : '_blank'}
+                  rel={project.url.startsWith('/') ? undefined : 'noopener noreferrer'}
                   class="project-card__link"
                   aria-label={`Visitar ${project.name}`}
                 >
