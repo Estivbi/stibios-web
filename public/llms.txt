@@ -12,6 +12,7 @@ Stibios Labs es el estudio de software de Carolina, desarrolladora Full Stack es
 - Desarrollo de producto a medida: herramientas internas, plataformas SaaS, apps
 - Automatización de procesos y flujos de trabajo
 - Mantenimiento y soporte técnico de webs
+- Portfolios personales a medida para profesionales independientes (estilistas, ingenieros, consultores, creadores)
 
 ## Productos propios
 
@@ -45,6 +46,7 @@ Astro, React, TypeScript, Node.js, PostgreSQL, Tailwind, Vercel, automatizacione
 - /servicios/web-para-negocios      → Desarrollo web para negocios
 - /servicios/producto-a-medida      → Desarrollo de producto a medida
 - /servicios/mantenimiento-soporte  → Mantenimiento y soporte de webs
+- /servicios/portfolios-personales  → Portfolios personales para profesionales independientes
 - /agentes-ia                       → Productos propios de IA y automatización (Identica, Trend Agent, Padelmix)
 - /proyectos                        → Proyectos de clientes y productos propios
 - /sobre-mi                         → Sobre Carolina, fundadora de Stibios Labs

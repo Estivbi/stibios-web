@@ -1,0 +1,195 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Footer from '../../components/Footer.astro';
+import FaqAccordion from '../../components/FaqAccordion.astro';
+import { User, ExternalLink, CheckCircle } from 'lucide-react';
+
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Portfolio Personal a Medida",
+  "description": "Webs de portfolio personal para profesionales independientes: estilistas, ingenieros, creadores y consultores que necesitan mostrar su trabajo con una web propia, no un perfil más en una red social.",
+  "url": "https://www.stibios.com/servicios/portfolios-personales",
+  "provider": {
+    "@type": "ProfessionalService",
+    "name": "Stibios Labs",
+    "url": "https://www.stibios.com"
+  },
+  "areaServed": "ES",
+  "serviceType": "Desarrollo de Portfolio Personal"
+};
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://www.stibios.com" },
+    { "@type": "ListItem", "position": 2, "name": "Servicios", "item": "https://www.stibios.com/servicios" },
+    { "@type": "ListItem", "position": 3, "name": "Portfolios Personales", "item": "https://www.stibios.com/servicios/portfolios-personales" }
+  ]
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "¿Para quién es un portfolio personal a medida?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Para cualquier profesional que necesita enseñar su trabajo de forma seria: estilistas, ingenieros, fotógrafos, consultores, creadores de contenido. Si tu trabajo se juzga por lo que has hecho, un perfil de LinkedIn o Instagram no basta — necesitas un sitio que sea tuyo y que tú controles." }
+    },
+    {
+      "@type": "Question",
+      "name": "¿En qué se diferencia de una plantilla de portfolio genérica?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Una plantilla te obliga a encajar tu trabajo en una estructura pensada para cualquiera. Un portfolio a medida se construye alrededor de cómo presentas tú tu trabajo: si necesitas galerías por categoría, un CV descargable, casos de estudio con cifras, o una versión en varios idiomas, se diseña para eso específicamente." }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cuánto cuesta un portfolio personal?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Al ser una web más sencilla que una plataforma de negocio con reservas o pagos, el rango suele moverse entre 500€ y 2.000€ según el número de secciones y si necesitas gestionar el contenido tú misma después. Presupuesto cerrado tras conocer tu caso." }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Puedo actualizar yo el contenido después?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Si vas a añadir proyectos o cambiar fotos con frecuencia, integro un sistema para que lo hagas sin tocar código. Si los cambios son puntuales, simplemente me los pides." }
+    }
+  ]
+};
+
+const examples = [
+  {
+    name: "Patricia Moreno",
+    role: "Estilista y directora creativa",
+    description: "Portfolio con galerías organizadas por tipo de trabajo (desfiles, editoriales, marcas, artistas) y versión en inglés.",
+    url: "https://patriciamoreno.vercel.app/",
+    image: "/img/portfolio-patricia-moreno.webp",
+  },
+  {
+    name: "Alejandro Hernández Fernández",
+    role: "Ingeniero de Caminos, Canales y Puertos",
+    description: "Portfolio técnico con experiencia, obras ejecutadas con presupuesto y cliente, formación y CV descargable.",
+    url: "https://alejandrohf.vercel.app/",
+    image: "/img/portfolio-alejandro-hf.webp",
+  },
+];
+---
+
+<Layout
+  title="Portfolio Personal a Medida para Profesionales"
+  description="Webs de portfolio personal para profesionales independientes: estilistas, ingenieros, creadores y consultores. Diseño a medida, no una plantilla genérica."
+>
+  <script type="application/ld+json" set:html={JSON.stringify(serviceSchema)} />
+  <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+
+  <!-- Hero -->
+  <section class="pt-32 pb-20 px-6 max-w-5xl mx-auto relative">
+    <div class="absolute top-1/4 left-1/2 -translate-x-1/2 w-full max-w-3xl h-96 bg-stibios-purple/10 blur-3xl rounded-full pointer-events-none z-0"></div>
+    <div class="relative z-10 space-y-8 text-center max-w-3xl mx-auto">
+      <nav class="text-xs font-mono text-stibios-dim flex items-center justify-center gap-2" aria-label="Breadcrumb">
+        <a href="/" class="hover:text-stibios-accent transition-colors">Inicio</a>
+        <span>/</span>
+        <a href="/servicios" class="hover:text-stibios-accent transition-colors">Servicios</a>
+        <span>/</span>
+        <span class="text-stibios-text">Portfolios personales</span>
+      </nav>
+      <div class="inline-flex items-center gap-2 text-stibios-purple text-xs font-mono border border-stibios-purple/20 px-3 py-1 rounded-full bg-stibios-purple/5">
+        <div class="w-2 h-2 rounded-full bg-stibios-purple animate-pulse"></div>
+        PORTFOLIOS PERSONALES
+      </div>
+      <h1 class="text-4xl md:text-6xl font-bold tracking-tighter text-white">
+        Tu trabajo merece <span class="text-stibios-purple">algo más</span> que un perfil social.
+      </h1>
+      <p class="text-stibios-dim text-lg leading-relaxed">
+        Construyo webs de portfolio a medida para profesionales independientes que necesitan mostrar su trabajo de forma seria: estilistas, ingenieros, creadores, consultores. Nada de plantillas genéricas — un sitio pensado para cómo presentas tú lo que haces.
+      </p>
+      <div class="pt-4">
+        <a href="/contacto" class="inline-flex items-center justify-center bg-stibios-text text-stibios-bg font-bold py-3 px-8 rounded hover:bg-white transition-all">
+          Hablemos de tu portfolio
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ejemplos -->
+  <section class="py-16 px-6 max-w-5xl mx-auto">
+    <div class="text-center mb-12">
+      <span class="text-xs font-mono font-bold tracking-widest text-stibios-purple uppercase">Ejemplos reales</span>
+      <h2 class="text-3xl font-bold text-white mt-2">Portfolios que ya he construido</h2>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      {examples.map((example) => (
+        <a
+          href={example.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="group bg-stibios-surface border border-stibios-border hover:border-stibios-purple/50 rounded-2xl overflow-hidden flex flex-col transition-all duration-300"
+        >
+          <div class="relative aspect-video overflow-hidden border-b border-stibios-border">
+            <img
+              src={example.image}
+              alt={`Captura del portfolio de ${example.name}`}
+              class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+              loading="lazy"
+            />
+          </div>
+          <div class="p-6 flex flex-col gap-3">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-lg bg-stibios-purple/10 border border-stibios-purple/20 flex items-center justify-center text-stibios-purple flex-shrink-0">
+                <User size={20} />
+              </div>
+              <div>
+                <h3 class="text-white font-bold">{example.name}</h3>
+                <p class="text-xs font-mono text-stibios-dim">{example.role}</p>
+              </div>
+            </div>
+            <p class="text-stibios-dim text-sm leading-relaxed">{example.description}</p>
+            <span class="mt-auto inline-flex items-center gap-2 text-sm font-bold text-stibios-purple group-hover:text-white transition-colors">
+              Ver portfolio
+              <ExternalLink size={14} />
+            </span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- Para quién es -->
+  <section class="py-16 px-6 max-w-4xl mx-auto">
+    <div class="text-center mb-12">
+      <span class="text-xs font-mono font-bold tracking-widest text-stibios-purple uppercase">¿Es para ti?</span>
+      <h2 class="text-3xl font-bold text-white mt-2">Cuándo tiene sentido un portfolio propio</h2>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      {[
+        "Tu trabajo se juzga por lo que has hecho, no solo por lo que dices",
+        "Quieres algo más serio que un perfil de Instagram o LinkedIn",
+        "Necesitas organizar tu trabajo por categorías, proyectos o clientes",
+        "Buscas clientes o empleadores que primero te van a buscar en Google",
+        "Quieres un CV descargable o una versión en otro idioma",
+        "El control del contenido y el diseño es tuyo, no de una plataforma externa",
+      ].map(item => (
+        <div class="flex items-start gap-3 bg-stibios-surface border border-stibios-border rounded-xl p-4">
+          <CheckCircle size={18} className="text-stibios-purple flex-shrink-0 mt-0.5" />
+          <span class="text-stibios-dim text-sm">{item}</span>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="py-16 px-6 max-w-3xl mx-auto">
+    <div class="text-center mb-12">
+      <span class="text-xs font-mono font-bold tracking-widest text-stibios-purple uppercase">FAQ</span>
+      <h2 class="text-3xl font-bold text-white mt-2">Preguntas frecuentes</h2>
+    </div>
+    <FaqAccordion items={[
+      { q: "¿Para quién es un portfolio personal a medida?", a: "Para cualquier profesional que necesita enseñar su trabajo de forma seria: estilistas, ingenieros, fotógrafos, consultores, creadores de contenido. Si tu trabajo se juzga por lo que has hecho, un perfil de LinkedIn o Instagram no basta." },
+      { q: "¿En qué se diferencia de una plantilla genérica?", a: "Una plantilla te obliga a encajar tu trabajo en una estructura pensada para cualquiera. Un portfolio a medida se construye alrededor de cómo presentas tú tu trabajo." },
+      { q: "¿Cuánto cuesta?", a: "Al ser más sencillo que una plataforma de negocio con reservas o pagos, el rango suele moverse entre 500€ y 2.000€ según el número de secciones. Presupuesto cerrado tras conocer tu caso." },
+      { q: "¿Puedo actualizar yo el contenido después?", a: "Si vas a añadir proyectos o cambiar fotos con frecuencia, integro un sistema para que lo hagas sin tocar código. Si los cambios son puntuales, simplemente me los pides." },
+    ]} />
+  </section>
+
+  <Footer />
+</Layout>
