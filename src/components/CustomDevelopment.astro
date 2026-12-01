@@ -6,6 +6,7 @@ import rentasPreview from "../assets/capt-rentas.png";
 import revistaPreview from "../assets/capt-revista.png";
 import padelmixPreview from "../assets/capt-padelmix.jpg";
 import madringPreview from "../assets/capt-madring.jpg";
+import finanzasPreview from "../assets/capt-finanzas.png";
 
 const clientProjects = [
   {
@@ -29,17 +30,16 @@ const clientProjects = [
     preview: rentasPreview,
     tag: "Asesoría · B2B",
   },
-];
-
-const ownProducts = [
   {
     name: "VICTORIA REVISTA",
     url: "https://www.victoriarevista.com/",
-    desc: "Magacín digital de alta calidad visual con gestión de contenidos dinámica. Producto propio de Stibios Labs.",
+    desc: "Magacín digital de moda inclusiva con gestión de contenidos dinámica.",
     preview: revistaPreview,
     tag: "Media · Contenido digital",
-    isOwn: true,
   },
+];
+
+const ownProducts = [
   {
     name: "PADELMIX",
     url: "https://padelmix.vercel.app",
@@ -54,6 +54,14 @@ const ownProducts = [
     desc: "Guía del Gran Premio de España de F1 en Madrid: entradas, accesos, agenda de eventos y cómo llegar, todo centralizado para el fin de semana de carrera.",
     preview: madringPreview,
     tag: "Eventos · F1",
+    isOwn: true,
+  },
+  {
+    name: "FINANZAS",
+    url: "/proyectos/finanzas",
+    desc: "Finanzas personales 100% locales y privadas: une BBVA, Revolut y Trade Republic sin subir nada a la nube. Código abierto (MIT).",
+    preview: finanzasPreview,
+    tag: "Privacidad · Open Source",
     isOwn: true,
   },
 ];
@@ -198,11 +206,12 @@ const ownProducts = [
     <div class="flex flex-col md:flex-row gap-6 justify-center">
       {ownProducts.map((p) => {
         const Tag = p.url ? 'a' : 'div';
+        const isExternal = p.url ? !p.url.startsWith('/') : false;
         return (
         <Tag
           href={p.url}
-          target={p.url ? "_blank" : undefined}
-          rel={p.url ? "noopener noreferrer" : undefined}
+          target={isExternal ? "_blank" : undefined}
+          rel={isExternal ? "noopener noreferrer" : undefined}
           class="flex-1 max-w-xl mx-auto w-full group relative bg-stibios-surface border border-stibios-purple/30 p-6 rounded-2xl transition-all duration-500 hover:border-stibios-purple hover:shadow-[0_0_50px_rgba(173,0,255,0.15)] flex flex-col"
         >
           <div class="absolute top-4 right-4">
