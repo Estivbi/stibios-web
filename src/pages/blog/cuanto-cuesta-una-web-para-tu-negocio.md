@@ -42,7 +42,7 @@ Estos son rangos para trabajo a medida. Con plantillas, los precios bajan. Con a
 
 ## La pregunta que deberías hacerte
 
-No es "¿cuánto cuesta?" sino "¿qué tiene que hacer mi web por mi negocio?". Si la respuesta es "que me encuentren y me llamen", no necesitas nada complejo — mira [qué necesita de verdad una web de negocio de cita previa](/blog/web-para-peluquerias-y-clinicas-que-necesitas-de-verdad/). Si la respuesta es "que los clientes reserven, paguen y reciban confirmación automática", ya es otra conversación, más cercana a un [producto a medida](/servicios/producto-a-medida/) que a una web estándar.
+No es "¿cuánto cuesta?" sino "¿qué tiene que hacer mi web por mi negocio?". Si la respuesta es "que me encuentren y me llamen", no necesitas nada complejo — mira [qué necesita de verdad una web de negocio de cita previa](/blog/web-para-peluquerias-y-clinicas-que-necesitas-de-verdad/) o mis servicios locales para [clínicas en Madrid](/servicios/web-para-clinicas-madrid/), [peluquerías en Madrid](/servicios/web-para-peluquerias-madrid/) y [despachos en Madrid](/servicios/web-para-despachos-madrid/). Si la respuesta es "que los clientes reserven, paguen y reciban confirmación automática", ya es otra conversación, más cercana a un [producto a medida](/servicios/producto-a-medida/) que a una web estándar.
 
 ---
 

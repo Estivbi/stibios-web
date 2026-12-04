@@ -1,0 +1,228 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Footer from '../../components/Footer.astro';
+import FaqAccordion from '../../components/FaqAccordion.astro';
+import { Image } from 'astro:assets';
+import coverImage from '../../assets/portada-web-peluquerias-madrid.jpg';
+import { SITE_URL, createLocalServiceGraph } from '../../lib/schema';
+import { Calendar, MapPin, Sparkles, Smartphone, CheckCircle, ArrowRight } from 'lucide-react';
+
+const pageUrl = `${SITE_URL}/servicios/web-para-peluquerias-madrid/`;
+const pageTitle = 'Diseño Web para Peluquerías en Madrid';
+const pageDescription =
+  'Diseño web para peluquerías y salones de belleza en Madrid: reservas online 24/7, carta de servicios clara y SEO local por barrio. Presupuesto cerrado.';
+
+const localServiceSchema = createLocalServiceGraph({
+  url: pageUrl,
+  name: 'Diseño Web para Peluquerías en Madrid',
+  description: pageDescription,
+  serviceType: 'Diseño web para peluquerías y salones de belleza',
+  audienceType: 'Peluquerías, barberías y centros de estética en Madrid',
+  city: 'Madrid',
+  citySameAs: 'https://es.wikipedia.org/wiki/Madrid',
+  imageUrl: new URL(coverImage.src, SITE_URL).href,
+});
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Inicio', item: `${SITE_URL}/` },
+    { '@type': 'ListItem', position: 2, name: 'Servicios', item: `${SITE_URL}/servicios/` },
+    { '@type': 'ListItem', position: 3, name: 'Web para Peluquerías en Madrid', item: pageUrl },
+  ],
+};
+
+const faqs = [
+  {
+    q: '¿Por qué necesito una web si ya tengo Instagram y Treatwell o Booksy?',
+    a: 'Instagram sirve para enseñar tu trabajo, pero no posiciona cuando alguien busca "peluquería en Salamanca" o "mechas balayage Chamberí" en Google. Y las plataformas de reservas te cobran comisión y ponen a tu competencia al lado. Tu web es tu casa propia: capta tráfico local y convierte sin comisiones.',
+  },
+  {
+    q: '¿Se puede integrar mi sistema de reservas actual (Booksy, Fresha, Treatwell)?',
+    a: 'Sí. Si ya trabajas con Booksy, Fresha, Treatwell o AgendaPro, integro el botón de reserva directa para que el cliente reserve en dos toques desde el móvil. Y si prefieres dejar de pagar comisiones, montamos un sistema de reservas propio con recordatorios automáticos.',
+  },
+  {
+    q: '¿Cuántas fotos necesito para que la web quede bien sin ir lenta?',
+    a: 'Con entre 8 y 12 fotos reales y cuidadas de tu salón y tus trabajos tienes más que suficiente. Las optimizo en formatos modernos (AVIF/WebP) para que se vean nítidas y carguen al instante incluso con poca cobertura en el metro o por la calle.',
+  },
+  {
+    q: '¿Puedo cambiar precios, servicios o horarios más adelante?',
+    a: 'Sí. Podemos dejarlo conectado a un panel muy sencillo para que cambies tarifas tú misma en dos minutos, o delegármelo dentro de un plan de mantenimiento mensual sin costes sorpresa.',
+  },
+  {
+    q: '¿Cuánto cuesta y cuánto tarda una web para una peluquería en Madrid?',
+    a: 'Una web profesional enfocada en captar reservas suele entregarse en 2 a 4 semanas. Te paso presupuesto cerrado tras una breve charla donde vemos si necesitas solo web con enlace a tu agenda o reservas y recordatorios integrados.',
+  },
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: item.a },
+  })),
+};
+---
+
+<Layout
+  title={pageTitle}
+  description={pageDescription}
+  image={coverImage.src}
+>
+  <script type="application/ld+json" set:html={JSON.stringify(localServiceSchema)} />
+  <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+
+  <!-- Hero -->
+  <section class="pt-32 pb-16 px-6 max-w-5xl mx-auto relative">
+    <div class="absolute top-1/4 left-1/2 -translate-x-1/2 w-full h-96 bg-stibios-accent/10 blur-[120px] rounded-full pointer-events-none z-0"></div>
+    <div class="relative z-10 space-y-6 text-center max-w-3xl mx-auto">
+      <nav class="text-xs font-mono text-stibios-dim flex items-center justify-center gap-2" aria-label="Breadcrumb">
+        <a href="/" class="hover:text-stibios-accent transition-colors">Inicio</a>
+        <span>/</span>
+        <a href="/servicios/" class="hover:text-stibios-accent transition-colors">Servicios</a>
+        <span>/</span>
+        <span class="text-stibios-text">Web para peluquerías en Madrid</span>
+      </nav>
+      <div class="inline-flex items-center gap-2 text-stibios-accent text-xs font-mono border border-stibios-accent/20 px-3 py-1 rounded-full bg-stibios-accent/5">
+        <div class="w-2 h-2 rounded-full bg-stibios-accent animate-pulse"></div>
+        MADRID · PELUQUERÍAS, BARBERÍAS Y ESTÉTICA
+      </div>
+      <h1 class="text-4xl md:text-6xl font-bold tracking-tighter text-white leading-tight">
+        Diseño web para <span class="text-stibios-accent">peluquerías en Madrid</span> pensado para reservar en dos toques.
+      </h1>
+      <p class="text-stibios-dim text-lg leading-relaxed">
+        Si alguien busca un salón en tu barrio un domingo por la noche, quiere ver tus servicios, tus reseñas y pedir cita en el acto. Creo webs rápidas y cuidadas para salones de Madrid que convierten visitas en clientas sin depender del teléfono.
+      </p>
+      <div class="pt-2 flex flex-wrap items-center justify-center gap-4">
+        <a href="/contacto/" class="inline-flex items-center justify-center bg-stibios-text text-stibios-bg font-bold py-3 px-8 rounded hover:bg-white transition-all">
+          Pedir presupuesto sin compromiso
+        </a>
+        <a href="/servicios/web-para-negocios/" class="inline-flex items-center justify-center border border-stibios-border text-stibios-text font-mono text-sm py-3 px-6 rounded hover:border-stibios-accent/60 hover:text-stibios-accent transition-all">
+          Ver servicio general
+        </a>
+      </div>
+    </div>
+
+    <!-- Portada optimizada con astro:assets -->
+    <figure class="relative z-10 mt-12 rounded-2xl overflow-hidden border border-stibios-border shadow-2xl">
+      <Image
+        src={coverImage}
+        alt="Diseño web para peluquerías en Madrid mostrando reserva de cita desde el móvil"
+        width={1200}
+        height={630}
+        widths={[640, 960, 1200]}
+        sizes="(min-width: 1024px) 976px, 100vw"
+        loading="eager"
+        fetchpriority="high"
+        class="w-full h-auto object-cover block"
+      />
+    </figure>
+  </section>
+
+  <!-- Beneficios -->
+  <section class="py-16 px-6 max-w-6xl mx-auto">
+    <div class="text-center max-w-2xl mx-auto mb-12">
+      <span class="text-xs font-mono font-bold tracking-widest text-stibios-accent uppercase">Pensado para tu salón</span>
+      <h2 class="text-3xl font-bold text-white mt-2">Menos WhatsApps sueltos, más citas confirmadas</h2>
+      <p class="text-stibios-dim mt-3 text-sm leading-relaxed">
+        Deja de perder tiempo contestando precios y huecos entre cliente y cliente. Tu web responde las dudas y cierra la reserva por ti.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+      <div class="bg-stibios-surface border border-stibios-border p-8 rounded-2xl flex flex-col gap-4">
+        <Calendar class="text-stibios-accent" size={32} />
+        <h3 class="text-xl font-bold text-white">Reservas 24/7 sin interrumpir el trabajo</h3>
+        <p class="text-stibios-dim text-sm leading-relaxed">
+          Botón de reserva fijo en móvil, conectado con tu agenda o con recordatorios automáticos 24 horas antes para reducir los huecos vacíos por olvido.
+        </p>
+      </div>
+      <div class="bg-stibios-surface border border-stibios-border p-8 rounded-2xl flex flex-col gap-4">
+        <Sparkles class="text-stibios-accent" size={32} />
+        <h3 class="text-xl font-bold text-white">Carta de servicios y trabajos reales</h3>
+        <p class="text-stibios-dim text-sm leading-relaxed">
+          Color, tratamientos, corte o estética organizados con claridad y fotos optimizadas que lucen tu estilo sin ralentizar la página.
+        </p>
+      </div>
+      <div class="bg-stibios-surface border border-stibios-border p-8 rounded-2xl flex flex-col gap-4">
+        <MapPin class="text-stibios-accent" size={32} />
+        <h3 class="text-xl font-bold text-white">Posicionamiento local en tu zona de Madrid</h3>
+        <p class="text-stibios-dim text-sm leading-relaxed">
+          SEO técnico y datos estructurados locales para aparecer cuando te buscan en tu barrio, reforzando tu ficha de Google Maps y tus reseñas.
+        </p>
+      </div>
+      <div class="bg-stibios-surface border border-stibios-border p-8 rounded-2xl flex flex-col gap-4">
+        <Smartphone class="text-stibios-accent" size={32} />
+        <h3 class="text-xl font-bold text-white">Diseñada primero para el móvil</h3>
+        <p class="text-stibios-dim text-sm leading-relaxed">
+          Casi todas las búsquedas de peluquería se hacen desde el teléfono. Carga instantánea, botones cómodos y acceso directo a cómo llegar o llamar.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Qué incluye -->
+  <section class="py-16 px-6 max-w-4xl mx-auto">
+    <div class="bg-stibios-surface border border-stibios-border rounded-2xl p-8 md:p-10">
+      <span class="text-xs font-mono font-bold tracking-widest text-stibios-accent uppercase">Entregables</span>
+      <h2 class="text-2xl md:text-3xl font-bold text-white mt-2 mb-6">Qué incluye tu web para peluquería en Madrid</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {[
+          'Diseño a medida acorde a la estética de tu salón',
+          'Carta de servicios, duraciones y precios claros',
+          'Integración de reservas online o botón directo a WhatsApp',
+          'Bloque destacado de reseñas reales de Google',
+          'Galería optimizada en AVIF/WebP de carga rápida',
+          'SEO local para búsquedas en Madrid y tu barrio',
+          'Mapa, horario, metro cercano y botón de llamada',
+          '30 días de soporte incluidos tras la publicación',
+        ].map((item) => (
+          <div class="flex items-start gap-3 text-sm text-stibios-dim">
+            <CheckCircle size={18} className="text-stibios-accent flex-shrink-0 mt-0.5" />
+            <span>{item}</span>
+          </div>
+        ))}
+      </div>
+      <div class="mt-8 pt-6 border-t border-stibios-border flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <p class="text-sm text-stibios-dim">
+          Si además quieres automatizar recordatorios de cita, mira cómo funciona la <a href="/blog/automatizacion-para-pequenos-negocios/" class="text-stibios-accent hover:underline">automatización para pequeños negocios</a>.
+        </p>
+        <a href="/contacto/" class="inline-flex items-center gap-2 text-sm font-bold text-stibios-accent hover:text-white transition-colors whitespace-nowrap">
+          Hablemos de tu salón
+          <ArrowRight size={16} />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="py-16 px-6 max-w-3xl mx-auto">
+    <div class="text-center mb-12">
+      <span class="text-xs font-mono font-bold tracking-widest text-stibios-accent uppercase">FAQ</span>
+      <h2 class="text-3xl font-bold text-white mt-2">Preguntas frecuentes sobre webs para peluquerías</h2>
+    </div>
+    <FaqAccordion items={faqs} />
+  </section>
+
+  <!-- Otros sectores en Madrid -->
+  <section class="py-12 px-6 max-w-4xl mx-auto">
+    <div class="border border-stibios-border rounded-2xl p-6 bg-stibios-surface/50 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p class="text-sm text-stibios-dim">
+        También diseño webs locales en Madrid para
+        <a href="/servicios/web-para-clinicas-madrid/" class="text-stibios-accent hover:underline">clínicas y consultas</a>
+        y
+        <a href="/servicios/web-para-despachos-madrid/" class="text-stibios-accent hover:underline">despachos y asesorías</a>.
+      </p>
+      <a href="/contacto/" class="inline-flex items-center gap-2 bg-stibios-accent text-stibios-bg font-bold text-sm px-5 py-2.5 rounded-full hover:bg-white transition-colors whitespace-nowrap">
+        Solicitar presupuesto
+        <ArrowRight size={15} />
+      </a>
+    </div>
+  </section>
+
+  <Footer />
+</Layout>

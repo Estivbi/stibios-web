@@ -65,3 +65,65 @@ export const siteGraph = {
     },
   ],
 };
+
+export interface LocalServiceSchemaInput {
+  url: string;
+  name: string;
+  description: string;
+  serviceType: string;
+  audienceType: string;
+  city: string;
+  citySameAs?: string;
+  imageUrl?: string;
+}
+
+/**
+ * Construye el grafo JSON-LD LocalBusiness/Service para landings locales,
+ * enlazado al grafo global existente por @id sin duplicar entidades.
+ */
+export function createLocalServiceGraph(input: LocalServiceSchemaInput) {
+  const areaServed = {
+    '@type': 'City',
+    name: input.city,
+    ...(input.citySameAs ? { sameAs: input.citySameAs } : {}),
+  };
+
+  const serviceId = `${input.url}#service`;
+
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': ['ProfessionalService', 'LocalBusiness'],
+        '@id': ORGANIZATION_ID,
+        areaServed,
+      },
+      {
+        '@type': 'Service',
+        '@id': serviceId,
+        name: input.name,
+        description: input.description,
+        url: input.url,
+        serviceType: input.serviceType,
+        provider: organizationRef,
+        areaServed,
+        audience: {
+          '@type': 'BusinessAudience',
+          audienceType: input.audienceType,
+        },
+        ...(input.imageUrl ? { image: input.imageUrl } : {}),
+      },
+      {
+        '@type': 'WebPage',
+        '@id': input.url,
+        url: input.url,
+        name: input.name,
+        description: input.description,
+        inLanguage: 'es-ES',
+        isPartOf: { '@id': WEBSITE_ID },
+        about: { '@id': serviceId },
+        publisher: organizationRef,
+      },
+    ],
+  };
+}

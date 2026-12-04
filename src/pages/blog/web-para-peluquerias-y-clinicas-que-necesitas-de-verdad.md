@@ -1,9 +1,11 @@
 ---
 layout: ../../layouts/BlogPost.astro
 title: "Web para peluquerías y clínicas: qué necesitas de verdad (y qué no)"
-description: "Trabajo con peluquerías, clínicas y negocios de cita previa. Te cuento qué hace que una web les funcione de verdad y en qué se va el dinero sin necesidad."
+description: "Qué necesita de verdad la web de una peluquería o clínica en Madrid para captar citas locales desde el móvil, y en qué se va el presupuesto sin necesidad."
 date: "2026-11-23"
 tag: "Negocios"
+image: "src/assets/blog-web-peluquerias-clinicas.jpg"
+imageAlt: "Web para peluquerías y clínicas en Madrid con botón de cita previa online y reseñas en móvil"
 draft: true
 ---
 
@@ -13,7 +15,7 @@ Llevo tiempo construyendo webs para este tipo de negocio. Y hay un patrón que s
 
 ## Lo primero que te preguntan no es "qué tal es tu web"
 
-Es "¿puedo pedir cita ahora mismo?". Alguien busca "peluquería [tu barrio]" un domingo a las diez de la noche, encuentra tu web en el móvil y quiere reservar en ese instante, sin esperar a que abras el lunes para llamar. Si tu web no tiene un botón de reservar visible desde el primer segundo, esa persona cierra la pestaña y prueba con la siguiente.
+Es "¿puedo pedir cita ahora mismo?". Alguien busca "peluquería Chamberí" o "fisioterapeuta en Retiro" un domingo a las diez de la noche, encuentra tu web en el móvil y quiere reservar en ese instante, sin esperar a que abras el lunes para llamar. Si tu web no tiene un botón de reservar visible desde el primer segundo, esa persona cierra la pestaña y prueba con la siguiente clínica o salón de Madrid.
 
 No hace falta un sistema de reservas complejísimo. Hace falta que el botón de "pedir cita" esté donde se ve sin buscar, que funcione igual de bien en el móvil que en el ordenador, y que no tarde quince segundos en cargar.
 
@@ -31,7 +33,7 @@ Hay tres cosas en las que veo gastar presupuesto una y otra vez a negocios que l
 
 **Velocidad.** Google penaliza las webs lentas en el buscador, y las personas las abandonan antes de verlas. Es la inversión más rentable y la que menos se nota a simple vista.
 
-**Información que responde preguntas reales.** Horario, ubicación con mapa, precios orientativos si tiene sentido darlos, qué servicios ofreces exactamente. Cuantas más dudas resuelve tu web antes de que llamen, menos tiempo pierdes tú al teléfono repitiendo lo mismo.
+**Información que responde preguntas reales (y señales locales claras).** Horario, dirección exacta con mapa y metro cercano si estás en una ciudad como Madrid, precios orientativos si tiene sentido darlos y qué tratamientos o servicios ofreces exactamente. Cuantas más dudas resuelve tu web antes de que llamen —y mejor conectada esté con tu ficha de Google Business—, más citas llegan solas y menos tiempo pierdes tú al teléfono repitiendo lo mismo.
 
 **Reseñas visibles.** Para un negocio de cita previa, la confianza es la mitad de la decisión. Si tienes buenas reseñas en Google, enséñalas en tu web. No las escondas en una pestaña aparte.
 
@@ -41,4 +43,4 @@ Hay tres cosas en las que veo gastar presupuesto una y otra vez a negocios que l
 
 No es "¿cómo quiero que se vea mi web?". Es "¿qué necesita ver y poder hacer alguien que no me conoce de nada para decidir confiar en mí en los primeros diez segundos?". Esa pregunta cambia completamente en qué merece la pena gastar el presupuesto.
 
-Si tienes una peluquería, una clínica o cualquier negocio donde la gente te encuentra y reserva, esto es justo lo que cubre mi servicio de [desarrollo web para negocios y pymes](/servicios/web-para-negocios/). Si quieres que miremos juntas qué necesita tu web de verdad (y qué te estás gastando sin necesidad), [escríbeme y lo vemos](/contacto/).
+Si tienes un negocio de cita previa en Madrid, tengo páginas específicas donde detallo cómo planteo el [diseño web para clínicas en Madrid](/servicios/web-para-clinicas-madrid/) y el [diseño web para peluquerías en Madrid](/servicios/web-para-peluquerias-madrid/) (y si gestionas un bufete o asesoría, el de [diseño web para despachos en Madrid](/servicios/web-para-despachos-madrid/)). Para el resto de sectores, lo cubre mi servicio general de [desarrollo web para negocios y pymes](/servicios/web-para-negocios/). Si quieres que miremos juntas qué necesita tu web de verdad, [escríbeme y lo vemos](/contacto/).

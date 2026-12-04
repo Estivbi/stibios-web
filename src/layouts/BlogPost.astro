@@ -3,7 +3,9 @@ import Layout from './Layout.astro';
 import Breadcrumb from '../components/Breadcrumb.astro';
 import ReadingProgressBar from '../components/ReadingProgressBar';
 import ShareButtons from '../components/ShareButtons';
+import { Image } from 'astro:assets';
 import { slugify } from '../lib/slug';
+import { resolveBlogAsset } from '../lib/blogAssets';
 import { SITE_URL, PERSON_NAME, organizationRef, personRef } from '../lib/schema';
 
 interface Props {
@@ -14,6 +16,7 @@ interface Props {
     lastModified?: string;
     tag?: string;
     image?: string;
+    imageAlt?: string;
     author?: string;
     draft?: boolean;
   };
@@ -37,6 +40,10 @@ const dateModified = frontmatter.lastModified || frontmatter.date;
 // Los borradores se generan (para poder revisarlos en el preview) pero no se indexan
 const isDraft = frontmatter.draft === true;
 
+const heroAsset = resolveBlogAsset(frontmatter.image);
+const resolvedImageSrc = heroAsset ? heroAsset.src : frontmatter.image;
+const resolvedImageAlt = frontmatter.imageAlt || frontmatter.title;
+
 const articleSchema = {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
@@ -46,7 +53,7 @@ const articleSchema = {
   "dateModified": dateModified,
   "url": canonicalURL,
   "inLanguage": "es-ES",
-  ...(frontmatter.image ? { "image": new URL(frontmatter.image, SITE_URL).href } : {}),
+  ...(resolvedImageSrc ? { "image": new URL(resolvedImageSrc, SITE_URL).href } : {}),
   "author": personRef,
   "publisher": organizationRef,
   "mainEntityOfPage": { "@type": "WebPage", "@id": canonicalURL }
@@ -66,7 +73,7 @@ const breadcrumbSchema = {
 <Layout
   title={frontmatter.title}
   description={frontmatter.description}
-  image={frontmatter.image}
+  image={resolvedImageSrc}
   type="article"
   publishedTime={datePublished}
   modifiedTime={dateModified}
@@ -104,11 +111,26 @@ const breadcrumbSchema = {
         )}
       </header>
 
-      {frontmatter.image && (
+      {heroAsset ? (
+        <figure class="blog-post__hero">
+          <Image
+            src={heroAsset}
+            alt={resolvedImageAlt}
+            width={1200}
+            height={630}
+            widths={[640, 960, 1200]}
+            sizes="(min-width: 768px) 704px, 100vw"
+            loading="eager"
+            fetchpriority="high"
+            class="blog-post__hero-image"
+          />
+          <div class="blog-post__hero-gradient"></div>
+        </figure>
+      ) : frontmatter.image && (
         <figure class="blog-post__hero">
           <img
             src={frontmatter.image}
-            alt={frontmatter.title}
+            alt={resolvedImageAlt}
             class="blog-post__hero-image"
           />
           <div class="blog-post__hero-gradient"></div>

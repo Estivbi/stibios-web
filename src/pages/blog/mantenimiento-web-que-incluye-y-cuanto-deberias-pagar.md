@@ -1,9 +1,11 @@
 ---
 layout: ../../layouts/BlogPost.astro
 title: "Mantenimiento web: qué incluye de verdad y cuánto deberías pagar"
-description: "Qué es exactamente el mantenimiento de una web, por qué una web 'terminada' sigue necesitando atención, y qué deberías esperar por lo que pagas cada mes."
+description: "Qué incluye un mantenimiento web serio para negocios locales (clínicas, peluquerías o despachos), por qué lo necesitas y cuánto deberías pagar al mes."
 date: "2026-11-23"
 tag: "Negocios"
+image: "src/assets/blog-mantenimiento-web.jpg"
+imageAlt: "Panel de mantenimiento web, copias de seguridad y monitorización de disponibilidad para pequeños negocios"
 draft: true
 ---
 
@@ -27,7 +29,7 @@ No todos los contratos de mantenimiento son iguales, y aquí es donde más confu
 
 **Monitorización de que la web sigue viva.** Que alguien se entere en minutos si tu web se cae, no cuando un cliente te escribe para decirte que no puede entrar.
 
-**Pequeños cambios de contenido.** Cambiar un horario, actualizar un precio, subir una foto nueva. Son cosas que deberías poder pedir sin que te monten una "nueva fase del proyecto" con presupuesto aparte.
+**Pequeños cambios de contenido.** Cambiar el horario de verano, actualizar una tarifa en tu peluquería, añadir un nuevo especialista en tu clínica o subir una sentencia o noticia en tu despacho. Son cosas que deberías poder pedir sin que te monten una "nueva fase del proyecto" con presupuesto aparte.
 
 **Alguien a quien preguntar cuando algo no funciona.** Esto, para mí, es lo que de verdad diferencia un buen mantenimiento de uno que solo existe en el papel: que cuando algo va mal, tengas a quien escribir y te conteste en horas, no en semanas.
 
@@ -37,7 +39,7 @@ Rediseñar la web entera, añadir una tienda online nueva o construir una funcio
 
 ## Cuánto deberías pagar
 
-Depende de la complejidad de tu web y de cuánto la tocas, pero como referencia: una web sencilla de negocio local, sin tienda online, con lo básico que he descrito arriba, suele moverse entre 30 y 80 euros al mes. Si tu web tiene tienda online, reservas integradas o mucho tráfico, el rango sube porque hay más piezas que vigilar y más riesgo si algo falla.
+Depende de la complejidad de tu web y de cuánto la tocas, pero como referencia: una web sencilla de negocio local en Madrid —como una [web para peluquerías](/servicios/web-para-peluquerias-madrid/) o un [despacho profesional](/servicios/web-para-despachos-madrid/) sin tienda online—, con lo básico que he descrito arriba, suele moverse entre 30 y 80 euros al mes. Si tu web tiene tienda online, reservas integradas como en una [clínica](/servicios/web-para-clinicas-madrid/) o mucho tráfico, el rango sube porque hay más piezas que vigilar y más riesgo si algo falla.
 
 Si te cobran mucho menos que eso, pregúntate qué parte de la lista de arriba te están dejando fuera. Si te cobran mucho más, pregunta qué incluye exactamente, con nombres y apellidos, no solo "mantenimiento integral".
 
