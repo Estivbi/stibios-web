@@ -41,4 +41,4 @@ Hay tres cosas en las que veo gastar presupuesto una y otra vez a negocios que l
 
 No es "¿cómo quiero que se vea mi web?". Es "¿qué necesita ver y poder hacer alguien que no me conoce de nada para decidir confiar en mí en los primeros diez segundos?". Esa pregunta cambia completamente en qué merece la pena gastar el presupuesto.
 
-Si tienes una peluquería, una clínica o cualquier negocio donde la gente te encuentra y reserva, esto es justo lo que cubre mi servicio de [desarrollo web para negocios y pymes](/servicios/web-para-negocios). Si quieres que miremos juntas qué necesita tu web de verdad (y qué te estás gastando sin necesidad), [escríbeme y lo vemos](/contacto).
+Si tienes una peluquería, una clínica o cualquier negocio donde la gente te encuentra y reserva, esto es justo lo que cubre mi servicio de [desarrollo web para negocios y pymes](/servicios/web-para-negocios/). Si quieres que miremos juntas qué necesita tu web de verdad (y qué te estás gastando sin necesidad), [escríbeme y lo vemos](/contacto/).

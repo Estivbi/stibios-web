@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import { organizationRef } from '../../lib/schema';
 import Footer from '../../components/Footer.astro';
 import { Globe, Code2, Shield, User, ArrowRight } from 'lucide-react';
 
@@ -8,7 +9,7 @@ const services = [
     icon: Globe,
     color: 'accent',
     tag: 'WEB PARA NEGOCIOS',
-    href: '/servicios/web-para-negocios',
+    href: '/servicios/web-para-negocios/',
     title: 'Desarrollo Web para Negocios y Pymes',
     description:
       'Webs profesionales de alto rendimiento que proyectan credibilidad y captan clientes. Diseño moderno, SEO técnico integrado y cargas ultrarrápidas. Sin plantillas, sin WordPress pesados.',
@@ -18,7 +19,7 @@ const services = [
     icon: Code2,
     color: 'purple',
     tag: 'PRODUCTO A MEDIDA',
-    href: '/servicios/producto-a-medida',
+    href: '/servicios/producto-a-medida/',
     title: 'Desarrollo de Producto a Medida',
     description:
       'Si tienes una idea diferente o un proyecto más complejo, construyo la solución tecnológica desde cero. Herramientas internas, plataformas SaaS, apps y productos digitales únicos.',
@@ -28,7 +29,7 @@ const services = [
     icon: Shield,
     color: 'emerald',
     tag: 'MANTENIMIENTO & SOPORTE',
-    href: '/servicios/mantenimiento-soporte',
+    href: '/servicios/mantenimiento-soporte/',
     title: 'Mantenimiento y Soporte Web',
     description:
       'Garantizo la operatividad continua de tu infraestructura digital con monitorización proactiva, actualizaciones de seguridad y soporte técnico dedicado. Tu negocio nunca se detiene.',
@@ -38,7 +39,7 @@ const services = [
     icon: User,
     color: 'purple',
     tag: 'PORTFOLIOS PERSONALES',
-    href: '/servicios/portfolios-personales',
+    href: '/servicios/portfolios-personales/',
     title: 'Portfolio Personal a Medida',
     description:
       'Para profesionales independientes que necesitan mostrar su trabajo de forma seria: estilistas, ingenieros, creadores, consultores. Nada de plantillas genéricas.',
@@ -75,7 +76,7 @@ const schema = {
   "@type": "ItemList",
   "name": "Servicios de Stibios Labs",
   "description": "Servicios de desarrollo web, producto a medida y mantenimiento para pequeños negocios y creadores.",
-  "url": "https://www.stibios.com/servicios",
+  "url": "https://www.stibios.com/servicios/",
   "itemListElement": services.map((s, i) => ({
     "@type": "ListItem",
     "position": i + 1,
@@ -84,11 +85,7 @@ const schema = {
       "name": s.title,
       "description": s.description,
       "url": `https://www.stibios.com${s.href}`,
-      "provider": {
-        "@type": "ProfessionalService",
-        "name": "Stibios Labs",
-        "url": "https://www.stibios.com"
-      }
+      "provider": organizationRef
     }
   }))
 };
@@ -181,7 +178,7 @@ const schema = {
         Trabajo con <span class="text-white font-semibold">peluquerías, clínicas, consultoras, creadores y pymes</span> de toda España.
       </p>
       <a
-        href="/contacto"
+        href="/contacto/"
         class="inline-flex items-center gap-3 bg-stibios-accent text-stibios-bg font-bold py-3 px-8 rounded-full hover:bg-white transition-all duration-200 text-sm"
       >
         Cuéntame tu proyecto

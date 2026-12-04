@@ -41,4 +41,4 @@ Depende de la complejidad de tu web y de cuánto la tocas, pero como referencia:
 
 Si te cobran mucho menos que eso, pregúntate qué parte de la lista de arriba te están dejando fuera. Si te cobran mucho más, pregunta qué incluye exactamente, con nombres y apellidos, no solo "mantenimiento integral".
 
-Esto es exactamente lo que incluye mi servicio de [mantenimiento y soporte web](/servicios/mantenimiento-soporte). Si no tienes claro qué mantenimiento tiene tu web ahora mismo, o directamente no tienes ninguno, [escríbeme y lo revisamos juntas](/contacto).
+Esto es exactamente lo que incluye mi servicio de [mantenimiento y soporte web](/servicios/mantenimiento-soporte/). Si no tienes claro qué mantenimiento tiene tu web ahora mismo, o directamente no tienes ninguno, [escríbeme y lo revisamos juntas](/contacto/).

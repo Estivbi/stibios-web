@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import { organizationRef } from '../../lib/schema';
 import Footer from '../../components/Footer.astro';
 import FaqAccordion from '../../components/FaqAccordion.astro';
 import { Code2, Target, Zap, Wrench, CheckCircle } from 'lucide-react';
@@ -9,12 +10,8 @@ const serviceSchema = {
   "@type": "Service",
   "name": "Desarrollo de Producto Digital a Medida",
   "description": "Construyo soluciones tecnológicas a medida: herramientas internas, plataformas SaaS y productos digitales únicos adaptados exactamente a tu negocio.",
-  "url": "https://www.stibios.com/servicios/producto-a-medida",
-  "provider": {
-    "@type": "ProfessionalService",
-    "name": "Stibios Labs",
-    "url": "https://www.stibios.com"
-  },
+  "url": "https://www.stibios.com/servicios/producto-a-medida/",
+  "provider": organizationRef,
   "areaServed": "ES",
   "serviceType": "Desarrollo de Software a Medida"
 };
@@ -23,9 +20,9 @@ const breadcrumbSchema = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://www.stibios.com" },
-    { "@type": "ListItem", "position": 2, "name": "Servicios", "item": "https://www.stibios.com/servicios" },
-    { "@type": "ListItem", "position": 3, "name": "Producto a Medida", "item": "https://www.stibios.com/servicios/producto-a-medida" }
+    { "@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://www.stibios.com/" },
+    { "@type": "ListItem", "position": 2, "name": "Servicios", "item": "https://www.stibios.com/servicios/" },
+    { "@type": "ListItem", "position": 3, "name": "Producto a Medida", "item": "https://www.stibios.com/servicios/producto-a-medida/" }
   ]
 };
 
@@ -82,7 +79,7 @@ const faqSchema = {
       <nav class="text-xs font-mono text-stibios-dim flex items-center justify-center gap-2" aria-label="Breadcrumb">
         <a href="/" class="hover:text-stibios-accent transition-colors">Inicio</a>
         <span>/</span>
-        <a href="/servicios" class="hover:text-stibios-accent transition-colors">Servicios</a>
+        <a href="/servicios/" class="hover:text-stibios-accent transition-colors">Servicios</a>
         <span>/</span>
         <span class="text-stibios-text">Producto a medida</span>
       </nav>
@@ -97,7 +94,7 @@ const faqSchema = {
         Las plantillas y el software genérico tienen límites. Si tu negocio necesita una herramienta interna, una plataforma SaaS o un producto digital único, lo desarrollamos desde cero con el stack más adecuado para tu caso.
       </p>
       <div class="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
-        <a href="/contacto" class="w-full sm:w-auto inline-flex items-center justify-center bg-stibios-text text-stibios-bg font-bold py-3 px-8 rounded hover:bg-white transition-all">
+        <a href="/contacto/" class="w-full sm:w-auto inline-flex items-center justify-center bg-stibios-text text-stibios-bg font-bold py-3 px-8 rounded hover:bg-white transition-all">
           Háblanos de tu proyecto
         </a>
       </div>
@@ -209,7 +206,7 @@ const faqSchema = {
               </li>
             ))}
           </ul>
-          <a href="/contacto" class="mt-2 text-center text-sm font-bold text-stibios-purple hover:text-white transition-colors">
+          <a href="/contacto/" class="mt-2 text-center text-sm font-bold text-stibios-purple hover:text-white transition-colors">
             Solicitar presupuesto →
           </a>
         </div>

@@ -17,7 +17,7 @@ const { post, index = 0 } = Astro.props;
 ---
 
 <a
-  href={post.url}
+  href={post.url?.endsWith('/') ? post.url : `${post.url}/`}
   class="blog-card"
   data-tag={post.frontmatter.tag || ''}
   style={`animation-delay: ${index * 100}ms`}
