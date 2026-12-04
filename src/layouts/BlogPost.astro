@@ -15,6 +15,7 @@ interface Props {
     tag?: string;
     image?: string;
     author?: string;
+    draft?: boolean;
   };
 }
 
@@ -33,6 +34,8 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://www.stib
 const authorName = frontmatter.author || PERSON_NAME;
 const datePublished = frontmatter.date;
 const dateModified = frontmatter.lastModified || frontmatter.date;
+// Los borradores se generan (para poder revisarlos en el preview) pero no se indexan
+const isDraft = frontmatter.draft === true;
 
 const articleSchema = {
   "@context": "https://schema.org",
@@ -67,6 +70,7 @@ const breadcrumbSchema = {
   type="article"
   publishedTime={datePublished}
   modifiedTime={dateModified}
+  noindex={isDraft}
 >
   <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
   <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />

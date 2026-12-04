@@ -14,6 +14,7 @@ interface Props {
 	type?: 'website' | 'article';
 	publishedTime?: string;
 	modifiedTime?: string;
+	noindex?: boolean;
 }
 
 const { 
@@ -23,7 +24,10 @@ const {
 	type = "website",
 	publishedTime,
 	modifiedTime,
+	noindex = false,
 } = Astro.props;
+
+const robots = noindex ? "noindex, follow" : "index, follow";
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site || "https://www.stibios.com/");
 
@@ -38,7 +42,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site || "https://www.stib
 		<link rel="apple-touch-icon" href="/logo.png" />
 		<meta name="generator" content={Astro.generator} />
 		<link rel="sitemap" href="/sitemap-index.xml" />
-		<meta name="robots" content="index, follow" />
+		<meta name="robots" content={robots} />
 		<!-- keywords meta tag removed — deprecated since 2009, ignored by Google -->
 		<meta name="author" content="Stibios Labs" />
 
