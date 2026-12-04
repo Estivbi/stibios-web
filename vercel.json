@@ -1,4 +1,5 @@
 {
+  "trailingSlash": true,
   "headers": [
     {
       "source": "/(.*)",
@@ -40,6 +41,46 @@
     {
       "source": "/blog/que-es-la%20-inteligencia-artificial-y-por-que-esta-pasando-todo-ahora",
       "destination": "/blog/que-es-la-inteligencia-artificial-y-por-que-esta-pasando-todo-ahora/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/agentes-ia-peque%C3%B1os-negocios",
+      "destination": "/blog/agentes-ia-pequenos-negocios/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/agentes-ia-peque%C3%B1os-negocios/",
+      "destination": "/blog/agentes-ia-pequenos-negocios/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/agentes-ia-pequeños-negocios",
+      "destination": "/blog/agentes-ia-pequenos-negocios/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/agentes-ia-pequeños-negocios/",
+      "destination": "/blog/agentes-ia-pequenos-negocios/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/automatizacion-para-peque%C3%B1os-negocios",
+      "destination": "/blog/automatizacion-para-pequenos-negocios/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/automatizacion-para-peque%C3%B1os-negocios/",
+      "destination": "/blog/automatizacion-para-pequenos-negocios/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/automatizacion-para-pequeños-negocios",
+      "destination": "/blog/automatizacion-para-pequenos-negocios/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/automatizacion-para-pequeños-negocios/",
+      "destination": "/blog/automatizacion-para-pequenos-negocios/",
       "permanent": true
     }
   ]

@@ -2,7 +2,7 @@
 // Todas las páginas enlazan a estas entidades por @id en vez de redefinirlas,
 // para que Google las trate como una sola organización y una sola persona.
 
-export const SITE_URL = 'https://www.stibios.com/';
+export const SITE_URL = 'https://www.stibios.com';
 
 export const ORGANIZATION_ID = `${SITE_URL}/#organization`;
 export const WEBSITE_ID = `${SITE_URL}/#website`;

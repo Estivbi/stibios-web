@@ -40,6 +40,15 @@ const projects = [
     accent: "accent",
   },
   {
+    name: "Amigo Invisible",
+    description: "Sorteo de amigo invisible online, gratis y sin registro. Cada participante recibe por email a quién le toca regalar, con presupuesto, fecha y un enlace privado a la lista de deseos de su amigo invisible. Los correos no se guardan nunca.",
+    url: "https://amigoinvisible.stibios.com",
+    status: "live",
+    role: "Producto propio",
+    stack: ["Astro", "TypeScript", "Tailwind CSS", "Upstash Redis"],
+    accent: "purple",
+  },
+  {
     name: "Stibios Agents",
     description: "Suite de agentes de automatización IA orientada a pequeños negocios. Automatiza tareas repetitivas, genera informes y gestiona flujos de trabajo sin intervención manual. Actualmente en desarrollo local como producto de la línea Stibios.",
     url: null,
@@ -68,7 +77,7 @@ const statusLabel: Record<string, string> = {
 
 <Layout
   title="Proyectos y productos propios"
-  description="Proyectos desarrollados bajo el sello Stibios Labs: Revista Victoria, Custodio José Pérez, Padelmix, Madring Guide y Stibios Agents. Software real para negocios reales."
+  description="Proyectos desarrollados bajo el sello Stibios Labs: Revista Victoria, Custodio José Pérez, Padelmix, Madring Guide, Amigo Invisible y Stibios Agents. Software real para negocios reales."
 >
   <section class="projects">
     <div class="projects__container">
