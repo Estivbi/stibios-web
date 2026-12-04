@@ -6,6 +6,7 @@ import StarsBackground from '../components/StarsBackground.astro';
 import CustomDevelopment from '../components/CustomDevelopment.astro';
 import ExploreMore from '../components/ExploreMore.astro';
 import QueHacemos from '../components/QueHacemos.astro';
+import { Picture } from 'astro:assets';
 import heroBackgroundImage from '../assets/img2.jpg';
 ---
 
@@ -18,9 +19,22 @@ import heroBackgroundImage from '../assets/img2.jpg';
 
     <section
 		id="inicio"
-		class="hero-section min-h-[80vh] flex flex-col justify-center relative"
+		class="min-h-[80vh] flex flex-col justify-center relative"
 		aria-label="Hero"
 	>
+		{/* Hero background: AVIF/WebP responsive, high priority because it is the LCP */}
+		<Picture
+			src={heroBackgroundImage}
+			alt=""
+			formats={['avif', 'webp']}
+			width={1920}
+			widths={[640, 960, 1280, 1920]}
+			sizes="100vw"
+			loading="eager"
+			fetchpriority="high"
+			class="absolute inset-0 w-full h-full object-cover object-top z-0"
+			pictureAttributes={{ class: 'contents' }}
+		/>
 		{/* Dark overlay so text stays readable */}
 		<div class="absolute inset-0 bg-stibios-bg/75 z-0"></div>
 		{/* Gradient fade at the bottom to blend into the next section */}
@@ -64,13 +78,6 @@ import heroBackgroundImage from '../assets/img2.jpg';
 		</div>
 	</section>
 
-	<style define:vars={{ heroBg: `url('${heroBackgroundImage.src}')` }}>
-		.hero-section {
-			background-image: var(--heroBg);
-			background-size: cover;
-			background-position: center top;
-		}
-	</style>
 	<QueHacemos />
     <CustomDevelopment />
     <ExploreMore />

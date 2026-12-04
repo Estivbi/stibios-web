@@ -15,6 +15,8 @@ interface Props {
 	publishedTime?: string;
 	modifiedTime?: string;
 	noindex?: boolean;
+	/** Carga Google AdSense. Solo las páginas con anuncios (los posts del blog) lo activan. */
+	ads?: boolean;
 }
 
 const { 
@@ -25,6 +27,7 @@ const {
 	publishedTime,
 	modifiedTime,
 	noindex = false,
+	ads = false
 } = Astro.props;
 
 const robots = noindex ? "noindex, follow" : "index, follow";
@@ -38,8 +41,9 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site || "https://www.stib
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<link rel="icon" type="image/png" href="/logo.png" />
-		<link rel="apple-touch-icon" href="/logo.png" />
+		<link rel="icon" href="/favicon.ico" sizes="48x48" />
+		<link rel="icon" type="image/png" href="/favicon-32x32.png" sizes="32x32" />
+		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 		<meta name="generator" content={Astro.generator} />
 		<link rel="sitemap" href="/sitemap-index.xml" />
 		<meta name="robots" content={robots} />
@@ -76,17 +80,32 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site || "https://www.stib
 		<!-- Schema.org: organización, web y persona enlazadas por @id (ver src/lib/schema.ts) -->
 		<script type="application/ld+json" set:html={JSON.stringify(siteGraph)} />
 
-		<!-- Google AdSense -->
+		<!-- Google AdSense: el meta de verificación va en todas las páginas, el script solo donde hay anuncios -->
 		<meta name="google-adsense-account" content="ca-pub-5536020437664986" />
-		<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5536020437664986" crossorigin="anonymous"></script>
+		{ads && (
+			<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5536020437664986" crossorigin="anonymous"></script>
+		)}
 
-		<!-- Google tag (gtag.js) -->
-		<script async src="https://www.googletagmanager.com/gtag/js?id=G-Q05VJ2JTT2"></script>
+		<!-- Google tag (gtag.js): la cola se crea ya, pero el script se descarga cuando el navegador queda libre tras la carga -->
 		<script is:inline>
 		window.dataLayer = window.dataLayer || [];
 		function gtag(){dataLayer.push(arguments);}
 		gtag('js', new Date());
 		gtag('config', 'G-Q05VJ2JTT2');
+		(function () {
+			function cargarGtag() {
+				var s = document.createElement('script');
+				s.async = true;
+				s.src = 'https://www.googletagmanager.com/gtag/js?id=G-Q05VJ2JTT2';
+				document.head.appendChild(s);
+			}
+			function alQuedarLibre() {
+				if ('requestIdleCallback' in window) requestIdleCallback(cargarGtag, { timeout: 3000 });
+				else setTimeout(cargarGtag, 1500);
+			}
+			if (document.readyState === 'complete') alQuedarLibre();
+			else window.addEventListener('load', alQuedarLibre, { once: true });
+		})();
 		</script>
 	</head>
 	<body class="bg-stibios-bg text-stibios-text font-sans antialiased selection:bg-stibios-accent selection:text-stibios-bg">

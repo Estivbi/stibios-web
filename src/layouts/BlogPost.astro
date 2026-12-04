@@ -71,6 +71,7 @@ const breadcrumbSchema = {
   publishedTime={datePublished}
   modifiedTime={dateModified}
   noindex={isDraft}
+  ads
 >
   <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
   <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />

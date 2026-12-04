@@ -1,5 +1,6 @@
 ---
 import { Code2, Globe, Layers, Cog } from 'lucide-react';
+import { Image } from 'astro:assets';
 import img1 from '../assets/img1.jpg';
 
 const services = [
@@ -46,9 +47,13 @@ const services = [
 
     <!-- Datacenter image: spans 2 columns -->
     <div class="md:col-span-2 overflow-hidden rounded-2xl shadow-2xl h-48">
-      <img
-        src={img1.src}
+      <Image
+        src={img1}
         alt="Trabajando en equipo en soluciones a medida"
+        width={1200}
+        widths={[480, 800, 1200]}
+        sizes="(min-width: 768px) 66vw, 100vw"
+        format="webp"
         class="w-full h-full object-cover rounded-2xl hover:scale-[1.02] transition-all duration-500"
       />
     </div>
@@ -98,6 +103,8 @@ const services = [
       <img
         src="https://images.unsplash.com/photo-1629904853893-c2c8981a1dc5?w=800&auto=format&fit=crop&q=80"
         alt="Setup de desarrollo minimalista"
+        loading="lazy"
+        decoding="async"
         class="w-full h-full object-cover rounded-2xl hover:scale-[1.02] transition-all duration-500"
       />
     </div>

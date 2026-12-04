@@ -30,7 +30,7 @@ export const siteGraph = {
       description:
         'Estudio de software unipersonal especializado en productos digitales para negocios pequeños y creadores.',
       url: `${SITE_URL}/`,
-      logo: { '@type': 'ImageObject', url: `${SITE_URL}/logo.png` },
+      logo: { '@type': 'ImageObject', url: `${SITE_URL}/logo-256.png`, width: 256, height: 256 },
       image: `${SITE_URL}/og-image.jpg`,
       founder: personRef,
       areaServed: 'ES',
