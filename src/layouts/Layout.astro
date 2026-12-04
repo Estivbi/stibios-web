@@ -9,6 +9,7 @@ interface Props {
 	title: string;
 	description?: string;
 	image?: string;
+	noindex?: boolean;
 	/** Carga Google AdSense. Solo las páginas con anuncios (los posts del blog) lo activan. */
 	ads?: boolean;
 }
@@ -17,8 +18,11 @@ const {
 	title, 
 	description = "Stibios Labs — Estudio de software especializado en productos digitales para negocios pequeños y creadores. Desarrollo web, apps y automatización a medida.",
 	image = "/og-image.jpg",
+	noindex = false,
 	ads = false
 } = Astro.props;
+
+const robots = noindex ? "noindex, follow" : "index, follow";
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site || "https://www.stibios.com");
 
@@ -68,8 +72,8 @@ const websiteSchema = {
 		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 		<meta name="generator" content={Astro.generator} />
 		<link rel="sitemap" href="/sitemap-index.xml" />
-		<meta name="robots" content="index, follow" />
-		<meta name="googlebot" content="index, follow" />
+		<meta name="robots" content={robots} />
+		<meta name="googlebot" content={robots} />
 		<!-- keywords meta tag removed — deprecated since 2009, ignored by Google -->
 		<meta name="author" content="Stibios Labs" />
 
