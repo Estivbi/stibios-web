@@ -1,4 +1,7 @@
 ---
+import { Image } from 'astro:assets';
+import { resolveBlogAsset } from '../lib/blogAssets';
+
 interface Props {
   post: {
     url?: string;
@@ -8,12 +11,15 @@ interface Props {
       date: string;
       tag?: string;
       image?: string;
+      imageAlt?: string;
     };
   };
   index?: number;
 }
 
 const { post, index = 0 } = Astro.props;
+const cardAsset = resolveBlogAsset(post.frontmatter.image);
+const cardAlt = post.frontmatter.imageAlt || post.frontmatter.title;
 ---
 
 <a
@@ -22,11 +28,23 @@ const { post, index = 0 } = Astro.props;
   data-tag={post.frontmatter.tag || ''}
   style={`animation-delay: ${index * 100}ms`}
 >
-  {post.frontmatter.image && (
+  {cardAsset ? (
+    <div class="blog-card__image-wrap">
+      <Image
+        src={cardAsset}
+        alt={cardAlt}
+        width={600}
+        height={315}
+        loading="lazy"
+        class="blog-card__image"
+      />
+      <div class="blog-card__image-overlay"></div>
+    </div>
+  ) : post.frontmatter.image && (
     <div class="blog-card__image-wrap">
       <img
         src={post.frontmatter.image}
-        alt={post.frontmatter.title}
+        alt={cardAlt}
         class="blog-card__image"
         loading="lazy"
       />

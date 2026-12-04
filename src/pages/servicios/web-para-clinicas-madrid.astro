@@ -1,0 +1,228 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Footer from '../../components/Footer.astro';
+import FaqAccordion from '../../components/FaqAccordion.astro';
+import { Image } from 'astro:assets';
+import coverImage from '../../assets/portada-web-clinicas-madrid.jpg';
+import { SITE_URL, createLocalServiceGraph } from '../../lib/schema';
+import { Calendar, MapPin, ShieldCheck, Smartphone, CheckCircle, ArrowRight } from 'lucide-react';
+
+const pageUrl = `${SITE_URL}/servicios/web-para-clinicas-madrid/`;
+const pageTitle = 'Diseño Web para Clínicas en Madrid';
+const pageDescription =
+  'Diseño web para clínicas en Madrid: cita previa online, SEO local por barrio, velocidad móvil y cumplimiento RGPD. Sin agencias ni plantillas.';
+
+const localServiceSchema = createLocalServiceGraph({
+  url: pageUrl,
+  name: 'Diseño Web para Clínicas en Madrid',
+  description: pageDescription,
+  serviceType: 'Diseño web para clínicas y centros de salud',
+  audienceType: 'Clínicas dentales, de fisioterapia, psicología, podología y medicina estética en Madrid',
+  city: 'Madrid',
+  citySameAs: 'https://es.wikipedia.org/wiki/Madrid',
+  imageUrl: new URL(coverImage.src, SITE_URL).href,
+});
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Inicio', item: `${SITE_URL}/` },
+    { '@type': 'ListItem', position: 2, name: 'Servicios', item: `${SITE_URL}/servicios/` },
+    { '@type': 'ListItem', position: 3, name: 'Web para Clínicas en Madrid', item: pageUrl },
+  ],
+};
+
+const faqs = [
+  {
+    q: '¿Con qué tipo de clínicas en Madrid trabajas?',
+    a: 'Trabajo con clínicas dentales, centros de fisioterapia, consultas de psicología, podología, nutrición y medicina estética en Madrid. Tanto consultas independientes de un solo especialista como clínicas con varias salas y profesionales.',
+  },
+  {
+    q: '¿Se puede integrar la cita previa con Doctoralia, Calendly o mi agenda actual?',
+    a: 'Sí. Podemos integrar un sistema de reserva directa sin comisiones, enlazar con tu herramienta actual (Doctoralia, Doctoralia Widget, Calendly, Clinni, Gesden o Google Calendar) o diseñar un flujo de solicitud de cita por especialidad y profesional.',
+  },
+  {
+    q: '¿La web ayuda a aparecer en búsquedas de barrio en Madrid?',
+    a: 'Sí. Estructuro la web con SEO local técnico desde el principio: arquitectura por tratamientos, datos estructurados schema.org, velocidad de carga alta en móvil y coherencia con tu ficha de Google Business Profile para búsquedas tipo "fisioterapeuta Chamberí" o "clínica dental Retiro".',
+  },
+  {
+    q: '¿Cumple con la normativa RGPD y los formularios de pacientes?',
+    a: 'Sí. Los formularios se diseñan con doble capa informativa, casillas de consentimiento explícito, política de privacidad y sin recoger datos clínicos sensibles innecesarios en el primer contacto.',
+  },
+  {
+    q: '¿Cuánto tarda en estar lista una web para una clínica?',
+    a: 'Una web completa de clínica con páginas de tratamientos, equipo, reseñas y sistema de cita previa suele estar publicada en 3 a 5 semanas desde que cerramos los textos y fotos reales del centro.',
+  },
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: item.a },
+  })),
+};
+---
+
+<Layout
+  title={pageTitle}
+  description={pageDescription}
+  image={coverImage.src}
+>
+  <script type="application/ld+json" set:html={JSON.stringify(localServiceSchema)} />
+  <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+
+  <!-- Hero -->
+  <section class="pt-32 pb-16 px-6 max-w-5xl mx-auto relative">
+    <div class="absolute top-1/4 left-1/2 -translate-x-1/2 w-full h-96 bg-stibios-accent/10 blur-[120px] rounded-full pointer-events-none z-0"></div>
+    <div class="relative z-10 space-y-6 text-center max-w-3xl mx-auto">
+      <nav class="text-xs font-mono text-stibios-dim flex items-center justify-center gap-2" aria-label="Breadcrumb">
+        <a href="/" class="hover:text-stibios-accent transition-colors">Inicio</a>
+        <span>/</span>
+        <a href="/servicios/" class="hover:text-stibios-accent transition-colors">Servicios</a>
+        <span>/</span>
+        <span class="text-stibios-text">Web para clínicas en Madrid</span>
+      </nav>
+      <div class="inline-flex items-center gap-2 text-stibios-accent text-xs font-mono border border-stibios-accent/20 px-3 py-1 rounded-full bg-stibios-accent/5">
+        <div class="w-2 h-2 rounded-full bg-stibios-accent animate-pulse"></div>
+        MADRID · CLÍNICAS Y CENTROS DE SALUD
+      </div>
+      <h1 class="text-4xl md:text-6xl font-bold tracking-tighter text-white leading-tight">
+        Diseño web para <span class="text-stibios-accent">clínicas en Madrid</span> que llena tu agenda de citas.
+      </h1>
+      <p class="text-stibios-dim text-lg leading-relaxed">
+        Cuando un paciente busca un especialista en su barrio, decide en segundos si confía en tu consulta. Construyo webs rápidas, claras y preparadas para convertir visitas desde el móvil en citas confirmadas, sin agencias intermediarias.
+      </p>
+      <div class="pt-2 flex flex-wrap items-center justify-center gap-4">
+        <a href="/contacto/" class="inline-flex items-center justify-center bg-stibios-text text-stibios-bg font-bold py-3 px-8 rounded hover:bg-white transition-all">
+          Pedir presupuesto sin compromiso
+        </a>
+        <a href="/servicios/web-para-negocios/" class="inline-flex items-center justify-center border border-stibios-border text-stibios-text font-mono text-sm py-3 px-6 rounded hover:border-stibios-accent/60 hover:text-stibios-accent transition-all">
+          Ver servicio general
+        </a>
+      </div>
+    </div>
+
+    <!-- Portada optimizada con astro:assets -->
+    <figure class="relative z-10 mt-12 rounded-2xl overflow-hidden border border-stibios-border shadow-2xl">
+      <Image
+        src={coverImage}
+        alt="Diseño web para clínicas en Madrid con interfaz de cita previa online en portátil y móvil"
+        width={1200}
+        height={630}
+        widths={[640, 960, 1200]}
+        sizes="(min-width: 1024px) 976px, 100vw"
+        loading="eager"
+        fetchpriority="high"
+        class="w-full h-auto object-cover block"
+      />
+    </figure>
+  </section>
+
+  <!-- Qué resuelve -->
+  <section class="py-16 px-6 max-w-6xl mx-auto">
+    <div class="text-center max-w-2xl mx-auto mb-12">
+      <span class="text-xs font-mono font-bold tracking-widest text-stibios-accent uppercase">Enfoque práctico</span>
+      <h2 class="text-3xl font-bold text-white mt-2">Lo que necesita la web de una clínica para captar pacientes</h2>
+      <p class="text-stibios-dim mt-3 text-sm leading-relaxed">
+        Ni animaciones pesadas ni textos genéricos de plantilla. Una consulta en Madrid compite por confianza inmediata y facilidad para pedir hora.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+      <div class="bg-stibios-surface border border-stibios-border p-8 rounded-2xl flex flex-col gap-4">
+        <Calendar class="text-stibios-accent" size={32} />
+        <h3 class="text-xl font-bold text-white">Cita previa visible desde el primer segundo</h3>
+        <p class="text-stibios-dim text-sm leading-relaxed">
+          Botón de reserva siempre accesible en móvil, integrado con tu agenda o con confirmación por WhatsApp y correo para dejar de perder pacientes fuera del horario de recepción.
+        </p>
+      </div>
+      <div class="bg-stibios-surface border border-stibios-border p-8 rounded-2xl flex flex-col gap-4">
+        <MapPin class="text-stibios-accent" size={32} />
+        <h3 class="text-xl font-bold text-white">SEO local para tu barrio y tus tratamientos</h3>
+        <p class="text-stibios-dim text-sm leading-relaxed">
+          Páginas claras por especialidad (implantología, suelo pélvico, terapia individual...), datos estructurados locales y alineación con tu ficha de Google Business en Madrid.
+        </p>
+      </div>
+      <div class="bg-stibios-surface border border-stibios-border p-8 rounded-2xl flex flex-col gap-4">
+        <Smartphone class="text-stibios-accent" size={32} />
+        <h3 class="text-xl font-bold text-white">Velocidad real en móvil y reseñas visibles</h3>
+        <p class="text-stibios-dim text-sm leading-relaxed">
+          Más del 75% de los pacientes llegan desde el teléfono. Código limpio en Astro que carga al instante y enseña tus reseñas de Google, equipo médico y ubicación sin rodeos.
+        </p>
+      </div>
+      <div class="bg-stibios-surface border border-stibios-border p-8 rounded-2xl flex flex-col gap-4">
+        <ShieldCheck class="text-stibios-accent" size={32} />
+        <h3 class="text-xl font-bold text-white">Cumplimiento RGPD y tranquilidad técnica</h3>
+        <p class="text-stibios-dim text-sm leading-relaxed">
+          Formularios preparados para protección de datos, certificado HTTPS, copias de seguridad y opción de <a href="/servicios/mantenimiento-soporte/" class="text-stibios-accent hover:underline">mantenimiento mensual</a> para que nunca te preocupes por caídas ni actualizaciones.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Qué incluye -->
+  <section class="py-16 px-6 max-w-4xl mx-auto">
+    <div class="bg-stibios-surface border border-stibios-border rounded-2xl p-8 md:p-10">
+      <span class="text-xs font-mono font-bold tracking-widest text-stibios-accent uppercase">Entregables</span>
+      <h2 class="text-2xl md:text-3xl font-bold text-white mt-2 mb-6">Qué incluye tu web para clínica en Madrid</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {[
+          'Arquitectura por tratamientos y especialidades',
+          'Página de equipo médico y número de colegiado',
+          'Integración de cita previa online o WhatsApp',
+          'Mapa interactivo, horarios y reseñas de Google',
+          'Optimización de velocidad y Core Web Vitals',
+          'Schema.org LocalBusiness y SEO on-page',
+          'Textos legales y consentimiento RGPD en formularios',
+          '30 días de soporte post-lanzamiento incluidos',
+        ].map((item) => (
+          <div class="flex items-start gap-3 text-sm text-stibios-dim">
+            <CheckCircle size={18} className="text-stibios-accent flex-shrink-0 mt-0.5" />
+            <span>{item}</span>
+          </div>
+        ))}
+      </div>
+      <div class="mt-8 pt-6 border-t border-stibios-border flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <p class="text-sm text-stibios-dim">
+          ¿Quieres saber si te conviene algo sencillo o con integraciones a medida? Lee <a href="/blog/cuanto-cuesta-una-web-para-tu-negocio/" class="text-stibios-accent hover:underline">cuánto cuesta una web para tu negocio</a>.
+        </p>
+        <a href="/contacto/" class="inline-flex items-center gap-2 text-sm font-bold text-stibios-accent hover:text-white transition-colors whitespace-nowrap">
+          Hablemos de tu clínica
+          <ArrowRight size={16} />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="py-16 px-6 max-w-3xl mx-auto">
+    <div class="text-center mb-12">
+      <span class="text-xs font-mono font-bold tracking-widest text-stibios-accent uppercase">FAQ</span>
+      <h2 class="text-3xl font-bold text-white mt-2">Preguntas frecuentes sobre webs para clínicas</h2>
+    </div>
+    <FaqAccordion items={faqs} />
+  </section>
+
+  <!-- Otros sectores en Madrid -->
+  <section class="py-12 px-6 max-w-4xl mx-auto">
+    <div class="border border-stibios-border rounded-2xl p-6 bg-stibios-surface/50 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p class="text-sm text-stibios-dim">
+        También diseño webs locales en Madrid para
+        <a href="/servicios/web-para-peluquerias-madrid/" class="text-stibios-accent hover:underline">peluquerías y salones</a>
+        y
+        <a href="/servicios/web-para-despachos-madrid/" class="text-stibios-accent hover:underline">despachos y asesorías</a>.
+      </p>
+      <a href="/contacto/" class="inline-flex items-center gap-2 bg-stibios-accent text-stibios-bg font-bold text-sm px-5 py-2.5 rounded-full hover:bg-white transition-colors whitespace-nowrap">
+        Solicitar presupuesto
+        <ArrowRight size={15} />
+      </a>
+    </div>
+  </section>
+
+  <Footer />
+</Layout>

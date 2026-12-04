@@ -1,0 +1,228 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Footer from '../../components/Footer.astro';
+import FaqAccordion from '../../components/FaqAccordion.astro';
+import { Image } from 'astro:assets';
+import coverImage from '../../assets/portada-web-despachos-madrid.jpg';
+import { SITE_URL, createLocalServiceGraph } from '../../lib/schema';
+import { Scale, FileCheck, Search, Lock, CheckCircle, ArrowRight } from 'lucide-react';
+
+const pageUrl = `${SITE_URL}/servicios/web-para-despachos-madrid/`;
+const pageTitle = 'Diseño Web para Despachos en Madrid';
+const pageDescription =
+  'Diseño web para despachos de abogados, asesorías y gestorías en Madrid. Presencia sobria, SEO local por área de práctica y formularios que filtran consultas.';
+
+const localServiceSchema = createLocalServiceGraph({
+  url: pageUrl,
+  name: 'Diseño Web para Despachos en Madrid',
+  description: pageDescription,
+  serviceType: 'Diseño web para despachos de abogados, asesorías y gestorías',
+  audienceType: 'Despachos de abogados, asesorías fiscales, laborales y gestorías en Madrid',
+  city: 'Madrid',
+  citySameAs: 'https://es.wikipedia.org/wiki/Madrid',
+  imageUrl: new URL(coverImage.src, SITE_URL).href,
+});
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Inicio', item: `${SITE_URL}/` },
+    { '@type': 'ListItem', position: 2, name: 'Servicios', item: `${SITE_URL}/servicios/` },
+    { '@type': 'ListItem', position: 3, name: 'Web para Despachos en Madrid', item: pageUrl },
+  ],
+};
+
+const faqs = [
+  {
+    q: '¿Qué tipo de despachos en Madrid encajan con este servicio?',
+    a: 'Despachos de abogados boutique o independientes (laboral, familia, mercantil, extranjería, inmobiliario), asesorías fiscales y contables, gestorías administrativas y consultoras en Madrid que quieren una web a la altura de su reputación.',
+  },
+  {
+    q: '¿Cómo ayuda la web a filtrar consultas que no encajan con el despacho?',
+    a: 'Estructuro las páginas por área de práctica con preguntas frecuentes claras y un formulario de contacto orientado (tipo de asunto, urgencia, modalidad de primera consulta). Así llegan solicitudes mejor filtradas y pierdes menos tiempo en llamadas sin recorrido.',
+  },
+  {
+    q: '¿Se puede incluir un blog jurídico o fiscal que posiciona en Google?',
+    a: 'Sí. Dejo preparada la sección de artículos con estructura SEO limpia, autoría vinculada a los socios del despacho y enlaces internos hacia cada área de práctica para captar búsquedas informativas en Madrid.',
+  },
+  {
+    q: '¿Podemos añadir reserva de primera consulta pagada o área privada de clientes?',
+    a: 'Sí. Podemos empezar con una web corporativa rápida y añadir reserva de primera consulta con pago previo, envío automatizado de documentación o un área privada a medida si tu despacho lo necesita.',
+  },
+  {
+    q: '¿Trabajas con textos legales y cumplimiento RGPD para despachos?',
+    a: 'Sí. Integro aviso legal, política de privacidad, cookies y consentimiento explícito en formularios, además de una infraestructura segura y sin los fallos habituales de plugins obsoletos en WordPress.',
+  },
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: item.a },
+  })),
+};
+---
+
+<Layout
+  title={pageTitle}
+  description={pageDescription}
+  image={coverImage.src}
+>
+  <script type="application/ld+json" set:html={JSON.stringify(localServiceSchema)} />
+  <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+
+  <!-- Hero -->
+  <section class="pt-32 pb-16 px-6 max-w-5xl mx-auto relative">
+    <div class="absolute top-1/4 left-1/2 -translate-x-1/2 w-full h-96 bg-stibios-accent/10 blur-[120px] rounded-full pointer-events-none z-0"></div>
+    <div class="relative z-10 space-y-6 text-center max-w-3xl mx-auto">
+      <nav class="text-xs font-mono text-stibios-dim flex items-center justify-center gap-2" aria-label="Breadcrumb">
+        <a href="/" class="hover:text-stibios-accent transition-colors">Inicio</a>
+        <span>/</span>
+        <a href="/servicios/" class="hover:text-stibios-accent transition-colors">Servicios</a>
+        <span>/</span>
+        <span class="text-stibios-text">Web para despachos en Madrid</span>
+      </nav>
+      <div class="inline-flex items-center gap-2 text-stibios-accent text-xs font-mono border border-stibios-accent/20 px-3 py-1 rounded-full bg-stibios-accent/5">
+        <div class="w-2 h-2 rounded-full bg-stibios-accent animate-pulse"></div>
+        MADRID · ABOGADOS, ASESORÍAS Y GESTORÍAS
+      </div>
+      <h1 class="text-4xl md:text-6xl font-bold tracking-tighter text-white leading-tight">
+        Diseño web para <span class="text-stibios-accent">despachos en Madrid</span> que transmite rigor y capta consultas cualificadas.
+      </h1>
+      <p class="text-stibios-dim text-lg leading-relaxed">
+        Incluso cuando te llegan clientes recomendados, lo primero que hacen es buscarte en Google. Construyo webs sobrias, rápidas y estructuradas por especialidad para que tu despacho en Madrid proyecte solvencia y reciba contactos que merecen la pena.
+      </p>
+      <div class="pt-2 flex flex-wrap items-center justify-center gap-4">
+        <a href="/contacto/" class="inline-flex items-center justify-center bg-stibios-text text-stibios-bg font-bold py-3 px-8 rounded hover:bg-white transition-all">
+          Pedir presupuesto sin compromiso
+        </a>
+        <a href="/servicios/web-para-negocios/" class="inline-flex items-center justify-center border border-stibios-border text-stibios-text font-mono text-sm py-3 px-6 rounded hover:border-stibios-accent/60 hover:text-stibios-accent transition-all">
+          Ver servicio general
+        </a>
+      </div>
+    </div>
+
+    <!-- Portada optimizada con astro:assets -->
+    <figure class="relative z-10 mt-12 rounded-2xl overflow-hidden border border-stibios-border shadow-2xl">
+      <Image
+        src={coverImage}
+        alt="Diseño web para despachos de abogados y asesorías en Madrid en portátil sobre escritorio profesional"
+        width={1200}
+        height={630}
+        widths={[640, 960, 1200]}
+        sizes="(min-width: 1024px) 976px, 100vw"
+        loading="eager"
+        fetchpriority="high"
+        class="w-full h-auto object-cover block"
+      />
+    </figure>
+  </section>
+
+  <!-- Beneficios -->
+  <section class="py-16 px-6 max-w-6xl mx-auto">
+    <div class="text-center max-w-2xl mx-auto mb-12">
+      <span class="text-xs font-mono font-bold tracking-widest text-stibios-accent uppercase">Autoridad y conversión</span>
+      <h2 class="text-3xl font-bold text-white mt-2">Una web a la altura del criterio de tu despacho</h2>
+      <p class="text-stibios-dim mt-3 text-sm leading-relaxed">
+        Sin plantillas desfasadas ni fotos de balanzas genéricas. Claridad en tus áreas de práctica, velocidad y un canal de contacto que ahorra tiempo a los socios.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+      <div class="bg-stibios-surface border border-stibios-border p-8 rounded-2xl flex flex-col gap-4">
+        <Scale class="text-stibios-accent" size={32} />
+        <h3 class="text-xl font-bold text-white">Páginas dedicadas por área de práctica</h3>
+        <p class="text-stibios-dim text-sm leading-relaxed">
+          Cada especialidad (fiscal, laboral, mercantil, familia, extranjería...) tiene su propia estructura orientada a resolver dudas concretas y posicionar en búsquedas de Madrid.
+        </p>
+      </div>
+      <div class="bg-stibios-surface border border-stibios-border p-8 rounded-2xl flex flex-col gap-4">
+        <FileCheck class="text-stibios-accent" size={32} />
+        <h3 class="text-xl font-bold text-white">Filtro previo de consultas</h3>
+        <p class="text-stibios-dim text-sm leading-relaxed">
+          Formularios diseñados para recoger el contexto mínimo del asunto o agendar primera consulta, evitando el goteo de correos sin datos ni presupuesto.
+        </p>
+      </div>
+      <div class="bg-stibios-surface border border-stibios-border p-8 rounded-2xl flex flex-col gap-4">
+        <Search class="text-stibios-accent" size={32} />
+        <h3 class="text-xl font-bold text-white">SEO local técnico y autoridad de firma</h3>
+        <p class="text-stibios-dim text-sm leading-relaxed">
+          Datos estructurados schema.org, perfiles de equipo con experiencia acreditada y tiempos de carga rápidos para competir en resultados orgánicos de Madrid.
+        </p>
+      </div>
+      <div class="bg-stibios-surface border border-stibios-border p-8 rounded-2xl flex flex-col gap-4">
+        <Lock class="text-stibios-accent" size={32} />
+        <h3 class="text-xl font-bold text-white">Seguridad sin plugins vulnerables</h3>
+        <p class="text-stibios-dim text-sm leading-relaxed">
+          Arquitectura estática moderna sin la superficie de ataque de un WordPress lleno de plugins, con opción de <a href="/servicios/mantenimiento-soporte/" class="text-stibios-accent hover:underline">soporte y mantenimiento continuo</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Qué incluye -->
+  <section class="py-16 px-6 max-w-4xl mx-auto">
+    <div class="bg-stibios-surface border border-stibios-border rounded-2xl p-8 md:p-10">
+      <span class="text-xs font-mono font-bold tracking-widest text-stibios-accent uppercase">Entregables</span>
+      <h2 class="text-2xl md:text-3xl font-bold text-white mt-2 mb-6">Qué incluye tu web para despacho en Madrid</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {[
+          'Diseño sobrio a medida, sin clichés de plantilla',
+          'Páginas específicas por área jurídica o de asesoría',
+          'Perfiles de socios, trayectoria y colegiación',
+          'Formulario con filtro de consulta o agenda online',
+          'Sección opcional de artículos para captar tráfico SEO',
+          'SEO local para Madrid y esquema LocalBusiness',
+          'Cumplimiento RGPD, aviso legal y certificado SSL',
+          '30 días de soporte post-entrega incluidos',
+        ].map((item) => (
+          <div class="flex items-start gap-3 text-sm text-stibios-dim">
+            <CheckCircle size={18} className="text-stibios-accent flex-shrink-0 mt-0.5" />
+            <span>{item}</span>
+          </div>
+        ))}
+      </div>
+      <div class="mt-8 pt-6 border-t border-stibios-border flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <p class="text-sm text-stibios-dim">
+          ¿Necesitas también portal de clientes o automatización documental? Mira <a href="/servicios/producto-a-medida/" class="text-stibios-accent hover:underline">desarrollo de producto a medida</a>.
+        </p>
+        <a href="/contacto/" class="inline-flex items-center gap-2 text-sm font-bold text-stibios-accent hover:text-white transition-colors whitespace-nowrap">
+          Hablemos de tu despacho
+          <ArrowRight size={16} />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="py-16 px-6 max-w-3xl mx-auto">
+    <div class="text-center mb-12">
+      <span class="text-xs font-mono font-bold tracking-widest text-stibios-accent uppercase">FAQ</span>
+      <h2 class="text-3xl font-bold text-white mt-2">Preguntas frecuentes sobre webs para despachos</h2>
+    </div>
+    <FaqAccordion items={faqs} />
+  </section>
+
+  <!-- Otros sectores en Madrid -->
+  <section class="py-12 px-6 max-w-4xl mx-auto">
+    <div class="border border-stibios-border rounded-2xl p-6 bg-stibios-surface/50 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p class="text-sm text-stibios-dim">
+        También diseño webs locales en Madrid para
+        <a href="/servicios/web-para-clinicas-madrid/" class="text-stibios-accent hover:underline">clínicas y centros de salud</a>
+        y
+        <a href="/servicios/web-para-peluquerias-madrid/" class="text-stibios-accent hover:underline">peluquerías y salones</a>.
+      </p>
+      <a href="/contacto/" class="inline-flex items-center gap-2 bg-stibios-accent text-stibios-bg font-bold text-sm px-5 py-2.5 rounded-full hover:bg-white transition-colors whitespace-nowrap">
+        Solicitar presupuesto
+        <ArrowRight size={15} />
+      </a>
+    </div>
+  </section>
+
+  <Footer />
+</Layout>

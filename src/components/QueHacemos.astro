@@ -1,7 +1,28 @@
 ---
-import { Code2, Globe, Layers, Cog } from 'lucide-react';
+import { Code2, Globe, Cog, Stethoscope, Scissors, Scale, ArrowRight } from 'lucide-react';
 import { Image } from 'astro:assets';
 import img1 from '../assets/img1.jpg';
+
+const localServices = [
+  {
+    icon: Stethoscope,
+    title: "Web para Clínicas en Madrid",
+    desc: "Cita previa online, confianza desde el móvil y SEO local para clínicas dentales, fisio, psicología y medicina estética.",
+    url: "/servicios/web-para-clinicas-madrid/"
+  },
+  {
+    icon: Scissors,
+    title: "Web para Peluquerías en Madrid",
+    desc: "Reservas 24/7 sin llamadas, carta de servicios clara y posicionamiento en búsquedas de barrio en Madrid.",
+    url: "/servicios/web-para-peluquerias-madrid/"
+  },
+  {
+    icon: Scale,
+    title: "Web para Despachos en Madrid",
+    desc: "Presencia sobria y captación de consultas cualificadas para abogados, asesorías fiscales y gestorías.",
+    url: "/servicios/web-para-despachos-madrid/"
+  }
+];
 
 const services = [
   {
@@ -129,6 +150,45 @@ const services = [
       </Tag>
     )})( )}
 
+  </div>
+
+  <!-- Servicios locales por sector en Madrid -->
+  <div class="mt-14 pt-12 border-t border-stibios-border/70">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+      <div>
+        <span class="text-xs font-mono font-bold tracking-widest text-stibios-accent uppercase">Especialidades locales · Madrid</span>
+        <h3 class="text-2xl font-bold text-white mt-1">Diseño web por sector en Madrid</h3>
+      </div>
+      <a href="/servicios/" class="text-xs font-mono text-stibios-dim hover:text-stibios-accent transition-colors inline-flex items-center gap-1.5">
+        Ver todos los servicios
+        <ArrowRight size={14} />
+      </a>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      {localServices.map((item) => {
+        const Icon = item.icon;
+        return (
+          <a
+            href={item.url}
+            class="group bg-stibios-surface/80 border border-stibios-border rounded-2xl p-6 transition-all duration-300 hover:border-stibios-accent/50 hover:-translate-y-0.5 flex flex-col gap-3"
+          >
+            <div class="flex items-center justify-between">
+              <div class="w-10 h-10 bg-stibios-bg border border-stibios-border rounded-xl flex items-center justify-center group-hover:border-stibios-accent/40 transition-colors">
+                <Icon className="text-stibios-accent" size={20} />
+              </div>
+              <ArrowRight size={16} className="text-stibios-dim group-hover:text-stibios-accent group-hover:translate-x-1 transition-all" />
+            </div>
+            <h4 class="text-base font-bold text-white group-hover:text-stibios-accent transition-colors">
+              {item.title}
+            </h4>
+            <p class="text-stibios-dim text-sm leading-relaxed">
+              {item.desc}
+            </p>
+          </a>
+        );
+      })}
+    </div>
   </div>
 
 </section>

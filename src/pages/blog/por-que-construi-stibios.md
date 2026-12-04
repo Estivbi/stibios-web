@@ -11,7 +11,7 @@ draft: false
 
 Hay un problema silencioso en el mercado del desarrollo web: los negocios medianos y pequeños pagan precios de agencia "grande" pero reciben una atención de marca blanca. 
 
-He visto cómo la peluquería que necesita un sistema de reservas, la consultora que busca un área privada para clientes o el creador de contenido que necesita una web de alto impacto, acaban atrapados en procesos infinitos. Procesos gestionados por comerciales que prometen la luna y ejecutados por desarrolladores que nunca han hablado con el cliente final.
+He visto cómo la [peluquería](/servicios/web-para-peluquerias-madrid/) que necesita un sistema de reservas, la [clínica](/servicios/web-para-clinicas-madrid/) que busca llenar su agenda, el [despacho](/servicios/web-para-despachos-madrid/) que necesita una presencia sobria o el creador de contenido que quiere una web de alto impacto, acaban atrapados en procesos infinitos. Procesos gestionados por comerciales que prometen la luna y ejecutados por desarrolladores que nunca han hablado con el cliente final.
 
 **Stibios nace para romper ese teléfono escacharrado.**
 

@@ -44,7 +44,7 @@ Sin abrir GitHub. Sin revisar cuatro proyectos uno por uno. El agente ya ha hech
 
 ## Por qué esto importa para un pequeño negocio
 
-Yo uso esto para gestionar proyectos de software, pero la lógica es la misma para una clínica, una peluquería o un comercio local.
+Yo uso esto para gestionar proyectos de software, pero la lógica es la misma para una [clínica](/servicios/web-para-clinicas-madrid/), una [peluquería](/servicios/web-para-peluquerias-madrid/) o un [despacho en Madrid](/servicios/web-para-despachos-madrid/).
 
 Imagina un agente que cada semana **revisa las reseñas de Google de tu negocio**, identifica patrones ocultos (ej. "tres clientes mencionan que la sala de espera estaba fría, dos dicen que no encontraron aparcamiento") y te manda un resumen con lo que de verdad está afectando a tu reputación. Sin que tú tengas que leer 50 reseñas una por una.
 
