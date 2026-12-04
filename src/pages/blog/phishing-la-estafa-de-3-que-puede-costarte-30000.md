@@ -39,4 +39,4 @@ Los delincuentes usan Inteligencia Artificial para generar textos perfectos en c
 
 Proteger tu negocio ya no consiste en instalar un antivirus y olvidarse. Implica crear una cultura de desconfianza digital y tener las herramientas adecuadas para filtrar esta basura antes de que llegue a tu bandeja de entrada o a la de tus empleados.
 
-Si quieres que te ayude a poner en marcha un sistema de seguridad serio y a formar a tu equipo para que no caiga en la primera trampa que le pongan, [hablemos de tu caso](https://www.stibios.com/contacto).
+Si quieres que te ayude a poner en marcha un sistema de seguridad serio y a formar a tu equipo para que no caiga en la primera trampa que le pongan, [hablemos de tu caso](https://www.stibios.com/contacto/).

@@ -24,19 +24,52 @@ const isDraftPage = (page) => {
   return draftBlogPaths.has(path.normalize('NFC'));
 };
 
+// Fecha real de última modificación de cada post (`lastModified` o, si no hay,
+// `date`), para que el `lastmod` del sitemap sea una señal fiable en vez de la
+// fecha del build.
+const readFrontmatterField = (frontmatter, field) =>
+  frontmatter.match(new RegExp(`^${field}:\\s*["']?(\\d{4}-\\d{2}-\\d{2})["']?\\s*$`, 'm'))?.[1];
+
+const blogLastmod = new Map(
+  readdirSync(BLOG_DIR)
+    .filter((file) => file.endsWith('.md'))
+    .map((file) => {
+      const frontmatter = readFileSync(new URL(file, BLOG_DIR), 'utf-8').match(/^---\r?\n([\s\S]*?)\r?\n---/m)?.[1] ?? '';
+      const lastmod = readFrontmatterField(frontmatter, 'lastModified') ?? readFrontmatterField(frontmatter, 'date');
+      return [`/blog/${file.replace(/\.md$/, '')}`.normalize('NFC'), lastmod];
+    })
+    .filter(([path, lastmod]) => lastmod && !draftBlogPaths.has(path))
+);
+
+// El índice del blog cambia cuando se publica o actualiza un post.
+const latestPostDate = [...blogLastmod.values()].sort().at(-1);
+
+const lastmodFor = (url) => {
+  const path = decodeURIComponent(new URL(url).pathname).replace(/\/$/, '').normalize('NFC');
+  if (blogLastmod.has(path)) return blogLastmod.get(path);
+  if (path === '/blog') return latestPostDate;
+  return undefined; // sin fecha fiable: mejor omitir lastmod que inventarlo
+};
+
 export default defineConfig({
   site: 'https://www.stibios.com', // ← obligatorio para que el sitemap sepa la URL base
+  // Todas las URLs terminan en "/": coincide con el canonical, el sitemap y
+  // `"trailingSlash": true` de vercel.json (que redirige las URLs sin barra).
+  trailingSlash: 'always',
   vite: {
     plugins: [tailwindcss()]
   },
   integrations: [
     react(),
     sitemap({
-      lastmod: new Date(),
       changefreq: 'weekly',
       priority: 0.7,
       customPages: [],
       filter: (page) => !isDraftPage(page),
-    }), // genera /sitemap-index.xml y /sitemap-0.xml con lastmod
+      serialize: (item) => {
+        const lastmod = lastmodFor(item.url);
+        return lastmod ? { ...item, lastmod } : item;
+      },
+    }), // genera /sitemap-index.xml y /sitemap-0.xml
   ]
 });

@@ -37,4 +37,4 @@ El error no es elegir plantilla ni elegir medida. El error es decidirlo por pres
 
 Le pido que me explique su proceso real, de principio a fin, no cómo quiere que se vea la web. Si ese proceso es estándar, plantilla. Si tiene una pieza concreta que ninguna herramienta genérica resuelve bien, medida. A veces la respuesta es mixta: una web sencilla con plantilla, y un sistema a medida por detrás solo para esa pieza concreta que de verdad lo necesita.
 
-Si no tienes claro en qué lado caes, cuéntame cómo funciona tu negocio y te doy una opinión honesta, aunque la respuesta sea que no necesitas [desarrollo a medida](/servicios/producto-a-medida) y te baste con una [web estándar bien hecha](/servicios/web-para-negocios). [Escríbeme y lo hablamos](/contacto).
+Si no tienes claro en qué lado caes, cuéntame cómo funciona tu negocio y te doy una opinión honesta, aunque la respuesta sea que no necesitas [desarrollo a medida](/servicios/producto-a-medida/) y te baste con una [web estándar bien hecha](/servicios/web-para-negocios/). [Escríbeme y lo hablamos](/contacto/).
