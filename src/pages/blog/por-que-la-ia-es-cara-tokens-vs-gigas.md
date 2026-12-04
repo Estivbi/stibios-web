@@ -47,4 +47,4 @@ Sentarse a esperar no es una estrategia. Las empresas que estén construyendo co
 
 En Stibios desarrollamos aplicaciones y automatizamos flujos de trabajo con arquitecturas modernas, diseñando cada integración para que tu negocio aproveche la potencia de la IA hoy sin que los costes de infraestructura se disparen.
 
-Construimos con las limitaciones del presente, preparados para la abundancia del futuro. [¿Hablamos de tu próximo proyecto?](/contacto)
+Construimos con las limitaciones del presente, preparados para la abundancia del futuro. [¿Hablamos de tu próximo proyecto?](/contacto/)

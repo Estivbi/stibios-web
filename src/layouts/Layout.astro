@@ -4,55 +4,29 @@ import '../styles/global.css';
 import Navbar from '../components/Navbar.astro';
 import CookieBanner from '../components/CookieBanner.astro';
 import Analytics from '@vercel/analytics/astro';
+import { siteGraph } from '../lib/schema';
 
 interface Props {
 	title: string;
 	description?: string;
 	image?: string;
+	/** "article" en los posts del blog; "website" en el resto. */
+	type?: 'website' | 'article';
+	publishedTime?: string;
+	modifiedTime?: string;
 }
 
 const { 
 	title, 
 	description = "Stibios Labs — Estudio de software especializado en productos digitales para negocios pequeños y creadores. Desarrollo web, apps y automatización a medida.",
-	image = "/og-image.jpg"
+	image = "/og-image.jpg",
+	type = "website",
+	publishedTime,
+	modifiedTime,
 } = Astro.props;
 
-const canonicalURL = new URL(Astro.url.pathname, Astro.site || "https://www.stibios.com");
+const canonicalURL = new URL(Astro.url.pathname, Astro.site || "https://www.stibios.com/");
 
-const schema = {
-	"@context": "https://schema.org",
-	"@type": "ProfessionalService",
-	"name": "Stibios Labs",
-	"description": "Estudio de software unipersonal especializado en productos digitales para negocios pequeños y creadores.",
-	"url": "https://www.stibios.com",
-	"logo": "https://www.stibios.com/logo.png",
-	"founder": {
-		"@type": "Person",
-		"name": "Carolina Rodríguez Bárcena"
-	},
-	"areaServed": "ES",
-	"serviceType": ["Desarrollo web", "Automatización", "Apps móviles", "Productos digitales"],
-	"sameAs": [
-		"https://www.linkedin.com/in/carolinarodriguezbarcena/",
-		"https://www.malt.com/profile/carolinarodriguez3",
-		"https://carolinadev.vercel.app"
-	]
-};
-
-const websiteSchema = {
-	"@context": "https://schema.org",
-	"@type": "WebSite",
-	"name": "Stibios Labs",
-	"url": "https://www.stibios.com",
-	"potentialAction": {
-		"@type": "SearchAction",
-		"target": {
-			"@type": "EntryPoint",
-			"urlTemplate": "https://www.stibios.com/blog?q={search_term_string}"
-		},
-		"query-input": "required name=search_term_string"
-	}
-};
 ---
 
 <!doctype html>
@@ -65,60 +39,38 @@ const websiteSchema = {
 		<meta name="generator" content={Astro.generator} />
 		<link rel="sitemap" href="/sitemap-index.xml" />
 		<meta name="robots" content="index, follow" />
-		<meta name="googlebot" content="index, follow" />
 		<!-- keywords meta tag removed — deprecated since 2009, ignored by Google -->
 		<meta name="author" content="Stibios Labs" />
 
 		<!-- SEO -->
 		<title>{title} | Stibios Labs</title>
-		<meta name="title" content={`${title} | Stibios Labs`} />
 		<meta name="description" content={description} />
 		<link rel="canonical" href={canonicalURL} />
 
 		<!-- Open Graph -->
-		<meta property="og:type" content="website" />
+		<meta property="og:type" content={type} />
 		<meta property="og:url" content={canonicalURL} />
 		<meta property="og:title" content={`${title} | Stibios Labs`} />
 		<meta property="og:description" content={description} />
-		<meta property="og:image" content={new URL(image, Astro.site || "https://www.stibios.com")} />
+		<meta property="og:image" content={new URL(image, Astro.site || "https://www.stibios.com/")} />
 		<meta property="og:image:width" content="1200" />
 		<meta property="og:image:height" content="630" />
 		<meta property="og:locale" content="es_ES" />
 		<meta property="og:site_name" content="Stibios Labs" />
+		{type === "article" && publishedTime && <meta property="article:published_time" content={publishedTime} />}
+		{type === "article" && modifiedTime && <meta property="article:modified_time" content={modifiedTime} />}
 
 		<!-- Twitter -->
 		<meta name="twitter:card" content="summary_large_image" />
 		<meta name="twitter:url" content={canonicalURL} />
 		<meta name="twitter:title" content={`${title} | Stibios Labs`} />
 		<meta name="twitter:description" content={description} />
-		<meta name="twitter:image" content={new URL(image, Astro.site || "https://www.stibios.com")} />
+		<meta name="twitter:image" content={new URL(image, Astro.site || "https://www.stibios.com/")} />
 
 		<meta name="theme-color" content="#1d1f27" />
 
-		<!-- Schema.org -->
-		<script type="application/ld+json" set:html={JSON.stringify(schema)} />
-		<script type="application/ld+json" set:html={JSON.stringify(websiteSchema)} />
-
-		<!-- Schema: Person (AEO — para que las IAs identifiquen a la experta detrás de Stibios) -->
-		<script type="application/ld+json" set:html={JSON.stringify({
-			"@context": "https://schema.org",
-			"@type": "Person",
-			"name": "Carolina Rodríguez Bárcena",
-			"url": "https://www.stibios.com",
-			"jobTitle": "Desarrolladora Full Stack",
-			"description": "Especialista en productos digitales para negocios pequeños y creadores. Desarrollo web, automatización y apps a medida.",
-			"knowsAbout": [
-				"Desarrollo web para pequeños negocios",
-				"Automatización de procesos",
-				"Productos digitales para creadores",
-				"Astro", "React", "TypeScript"
-			],
-			"sameAs": [
-				"https://www.linkedin.com/in/carolinarodriguezbarcena/",
-				"https://www.malt.com/profile/carolinarodriguez3",
-				"https://carolinadev.vercel.app"
-			]
-		})}></script>
+		<!-- Schema.org: organización, web y persona enlazadas por @id (ver src/lib/schema.ts) -->
+		<script type="application/ld+json" set:html={JSON.stringify(siteGraph)} />
 
 		<!-- Google AdSense -->
 		<meta name="google-adsense-account" content="ca-pub-5536020437664986" />

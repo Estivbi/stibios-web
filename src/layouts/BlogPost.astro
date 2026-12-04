@@ -4,6 +4,7 @@ import Breadcrumb from '../components/Breadcrumb.astro';
 import ReadingProgressBar from '../components/ReadingProgressBar';
 import ShareButtons from '../components/ShareButtons';
 import { slugify } from '../lib/slug';
+import { SITE_URL, PERSON_NAME, organizationRef, personRef } from '../lib/schema';
 
 interface Props {
   frontmatter: {
@@ -28,29 +29,23 @@ const content = rawContent ? rawContent() : '';
 const wordCount = content.split(/\s+/).filter(Boolean).length;
 const readingTime = content ? Math.max(1, Math.ceil(wordCount / 200)) : 5;
 
-const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://www.stibios.com').href;
-const authorName = frontmatter.author || 'Carolina';
+const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://www.stibios.com/').href;
+const authorName = frontmatter.author || PERSON_NAME;
+const datePublished = frontmatter.date;
+const dateModified = frontmatter.lastModified || frontmatter.date;
 
 const articleSchema = {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
   "headline": frontmatter.title,
   "description": frontmatter.description,
-  "datePublished": frontmatter.date,
-  "dateModified": frontmatter.lastModified || frontmatter.date,
+  "datePublished": datePublished,
+  "dateModified": dateModified,
   "url": canonicalURL,
-  ...(frontmatter.image ? { "image": new URL(frontmatter.image, "https://www.stibios.com").href } : {}),
-  "author": {
-    "@type": "Person",
-    "name": authorName,
-    "url": "https://www.stibios.com/sobre-mi"
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "Stibios Labs",
-    "url": "https://www.stibios.com",
-    "logo": { "@type": "ImageObject", "url": "https://www.stibios.com/logo.png" }
-  },
+  "inLanguage": "es-ES",
+  ...(frontmatter.image ? { "image": new URL(frontmatter.image, SITE_URL).href } : {}),
+  "author": personRef,
+  "publisher": organizationRef,
   "mainEntityOfPage": { "@type": "WebPage", "@id": canonicalURL }
 };
 
@@ -58,14 +53,21 @@ const breadcrumbSchema = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://www.stibios.com" },
-    { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://www.stibios.com/blog" },
+    { "@type": "ListItem", "position": 1, "name": "Inicio", "item": `${SITE_URL}/` },
+    { "@type": "ListItem", "position": 2, "name": "Blog", "item": `${SITE_URL}/blog/` },
     { "@type": "ListItem", "position": 3, "name": frontmatter.title, "item": canonicalURL }
   ]
 };
 ---
 
-<Layout title={frontmatter.title} description={frontmatter.description} image={frontmatter.image}>
+<Layout
+  title={frontmatter.title}
+  description={frontmatter.description}
+  image={frontmatter.image}
+  type="article"
+  publishedTime={datePublished}
+  modifiedTime={dateModified}
+>
   <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
   <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
   <ReadingProgressBar client:load />
@@ -77,7 +79,7 @@ const breadcrumbSchema = {
       <header class="blog-post__header">
         <div class="blog-post__meta">
           {frontmatter.tag && (
-            <a href={`/blog/tag/${slugify(frontmatter.tag)}`} class="blog-post__tag">
+            <a href={`/blog/tag/${slugify(frontmatter.tag)}/`} class="blog-post__tag">
               {frontmatter.tag}
             </a>
           )}
@@ -115,7 +117,7 @@ const breadcrumbSchema = {
       </div>
 
       <footer class="blog-post__footer">
-        <a href="/blog" class="blog-post__back">
+        <a href="/blog/" class="blog-post__back">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M19 12H5" /><path d="m12 19-7-7 7-7" />
           </svg>

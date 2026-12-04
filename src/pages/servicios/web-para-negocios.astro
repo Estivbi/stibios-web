@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import { organizationRef } from '../../lib/schema';
 import Footer from '../../components/Footer.astro';
 import FaqAccordion from '../../components/FaqAccordion.astro';
 import { Globe, Zap, Shield, Search, CheckCircle } from 'lucide-react';
@@ -9,12 +10,8 @@ const serviceSchema = {
   "@type": "Service",
   "name": "Desarrollo Web para Negocios y Pymes",
   "description": "Páginas web profesionales de alto rendimiento para negocios. Diseño moderno, SEO técnico integrado y máxima velocidad para atraer más clientes.",
-  "url": "https://www.stibios.com/servicios/web-para-negocios",
-  "provider": {
-    "@type": "ProfessionalService",
-    "name": "Stibios Labs",
-    "url": "https://www.stibios.com"
-  },
+  "url": "https://www.stibios.com/servicios/web-para-negocios/",
+  "provider": organizationRef,
   "areaServed": "ES",
   "serviceType": "Desarrollo Web"
 };
@@ -23,9 +20,9 @@ const breadcrumbSchema = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://www.stibios.com" },
-    { "@type": "ListItem", "position": 2, "name": "Servicios", "item": "https://www.stibios.com/servicios" },
-    { "@type": "ListItem", "position": 3, "name": "Desarrollo Web para Negocios", "item": "https://www.stibios.com/servicios/web-para-negocios" }
+    { "@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://www.stibios.com/" },
+    { "@type": "ListItem", "position": 2, "name": "Servicios", "item": "https://www.stibios.com/servicios/" },
+    { "@type": "ListItem", "position": 3, "name": "Desarrollo Web para Negocios", "item": "https://www.stibios.com/servicios/web-para-negocios/" }
   ]
 };
 
@@ -82,7 +79,7 @@ const faqSchema = {
       <nav class="text-xs font-mono text-stibios-dim flex items-center justify-center gap-2" aria-label="Breadcrumb">
         <a href="/" class="hover:text-stibios-accent transition-colors">Inicio</a>
         <span>/</span>
-        <a href="/servicios" class="hover:text-stibios-accent transition-colors">Servicios</a>
+        <a href="/servicios/" class="hover:text-stibios-accent transition-colors">Servicios</a>
         <span>/</span>
         <span class="text-stibios-text">Web para negocios</span>
       </nav>
@@ -97,7 +94,7 @@ const faqSchema = {
         No hacemos webs plantilleras. Construimos plataformas digitales de alto rendimiento enfocadas en resultados de negocio. Cargas ultrarrápidas, diseño impecable y listas para posicionar en Google.
       </p>
       <div class="pt-4">
-        <a href="/contacto" class="inline-flex items-center justify-center bg-stibios-text text-stibios-bg font-bold py-3 px-8 rounded hover:bg-white transition-all">
+        <a href="/contacto/" class="inline-flex items-center justify-center bg-stibios-text text-stibios-bg font-bold py-3 px-8 rounded hover:bg-white transition-all">
           Solicitar presupuesto
         </a>
       </div>
@@ -193,7 +190,7 @@ const faqSchema = {
               </li>
             ))}
           </ul>
-          <a href="/contacto" class="mt-2 text-center text-sm font-bold text-stibios-accent hover:text-white transition-colors">
+          <a href="/contacto/" class="mt-2 text-center text-sm font-bold text-stibios-accent hover:text-white transition-colors">
             Solicitar presupuesto →
           </a>
         </div>
