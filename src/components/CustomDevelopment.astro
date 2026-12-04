@@ -1,5 +1,6 @@
 ---
 import { Server, ExternalLink, Sparkles } from "lucide-react";
+import { Image } from "astro:assets";
 import custodioPreview from "../assets/capt-custodio.png";
 import patriciaPreview from "../assets/capt.porfolio.png";
 import rentasPreview from "../assets/capt-rentas.png";
@@ -113,9 +114,13 @@ const ownProducts = [
             class="min-w-[85vw] md:min-w-[380px] snap-start group relative bg-stibios-surface border border-stibios-border p-6 rounded-2xl transition-all duration-500 hover:border-stibios-accent/50 hover:shadow-[0_8px_16px_rgba(0,0,0,0.1)] flex flex-col shrink-0"
           >
             <div class="w-full h-48 rounded-xl mb-6 overflow-hidden relative border border-white/5 bg-black/30">
-              <img
-                src={p.preview.src}
+              <Image
+                src={p.preview}
                 alt={`Web de ${p.name} desarrollada por Stibios Labs`}
+                width={800}
+                widths={[400, 800]}
+                sizes="(min-width: 768px) 380px, 85vw"
+                format="webp"
                 class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
                 loading="lazy"
                 decoding="async"
@@ -220,9 +225,13 @@ const ownProducts = [
             </span>
           </div>
           <div class="w-full h-56 rounded-xl mb-6 overflow-hidden relative border border-white/5 bg-black/30">
-            <img
-              src={p.preview.src}
+            <Image
+              src={p.preview}
               alt={`${p.name} — producto propio de Stibios Labs`}
+              width={800}
+              widths={[400, 800]}
+              sizes="(min-width: 768px) 576px, 85vw"
+              format="webp"
               class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
               loading="lazy"
               decoding="async"

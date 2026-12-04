@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Footer from '../components/Footer.astro';
+import { Image } from 'astro:assets';
 import carolinaPhoto from '../assets/carolina.webp';
 import {
   Cpu,
@@ -84,8 +85,8 @@ const stack = [
       <div class="flex flex-col items-center gap-6">
         <div id="photo-tilt" class="tilt-card rounded-2xl overflow-hidden bg-stibios-surface border border-stibios-border h-96 w-full max-w-sm relative">
           <div class="tilt-card__glow"></div>
-          <img
-            src={carolinaPhoto.src}
+          <Image
+            src={carolinaPhoto}
             alt="Carolina, fundadora de Stibios Labs"
             class="w-full h-full object-cover relative z-10"
             loading="eager"
