@@ -8,9 +8,9 @@ tag: "Negocios"
 draft: true
 ---
 
-La mayoría de las peluquerías y clínicas con las que he hablado llegan a mí con la misma frase: "necesito una web como la de mi competencia". Y cuando les pregunto qué tiene esa web que a ellas les falta, casi nunca saben responder. Han visto que tiene muchas fotos, una animación al entrar, quizás un vídeo de fondo. Lo que no han visto es si esa web les trae una sola cita.
+Cuando una peluquería o una clínica decide hacerse una web, lo habitual es pensar en "una web como la de la competencia". Pero ¿qué tiene esa web que a la tuya le falta? Muchas fotos, una animación al entrar, quizás un vídeo de fondo. Lo que no se ve desde fuera es si esa web le trae una sola cita.
 
-Llevo tiempo construyendo webs para este tipo de negocio: peluquerías, centros de estética, clínicas de fisioterapia, consultas dentales y de psicología. Y hay un patrón que se repite: el dinero se va en lo que impresiona, no en lo que convierte.
+Soy desarrolladora web, y si miras las webs de peluquerías, centros de estética, clínicas de fisioterapia o consultas dentales y de psicología, hay un patrón que se repite: el dinero se va en lo que impresiona, no en lo que convierte.
 
 ## Lo primero que te preguntan no es "qué tal es tu web"
 
@@ -20,7 +20,7 @@ No hace falta un sistema de reservas complejísimo. Hace falta que el botón de 
 
 ## Dónde se va el dinero sin necesidad
 
-Hay tres cosas en las que veo gastar presupuesto una y otra vez a negocios que luego no notan ninguna diferencia:
+Hay tres cosas en las que es muy fácil gastar presupuesto sin notar ninguna diferencia después:
 
 **Galería de fotos enorme con imágenes sin comprimir.** Treinta fotos del salón en alta resolución hacen que la web tarde en cargar, y en móvil con poca cobertura eso se traduce en gente que se va antes de verla. Con ocho fotos bien elegidas y comprimidas tienes de sobra.
 

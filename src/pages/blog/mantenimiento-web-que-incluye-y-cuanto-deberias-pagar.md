@@ -8,7 +8,7 @@ tag: "Negocios"
 draft: true
 ---
 
-"Mi web ya está hecha, ¿por qué me cobran todos los meses?" Me lo preguntan bastante. Y es una pregunta razonable si nadie te ha explicado antes qué es el mantenimiento web y por qué no es opcional, aunque tu web lleve meses sin que la toques.
+"Mi web ya está hecha, ¿por qué me cobran todos los meses?" Es una pregunta muy habitual, y es razonable si nadie te ha explicado antes qué es el mantenimiento web y por qué no es opcional, aunque tu web lleve meses sin que la toques.
 
 Una web no es como un cartel que cuelgas una vez y ya está para siempre. Es más parecido a un coche: puedes dejarlo parado en el garaje, pero si no le haces nada durante un año, cuando lo arranques vas a tener un problema.
 
@@ -20,7 +20,7 @@ A eso se suma que internet cambia debajo de tu web sin que tú hagas nada. Un ce
 
 ## Lo que debería incluir un mantenimiento serio
 
-No todos los contratos de mantenimiento son iguales, y aquí es donde más confusión veo. Esto es lo mínimo que debería cubrir:
+No todos los contratos de mantenimiento son iguales, y aquí es donde más confusión hay. Esto es lo mínimo que debería cubrir:
 
 **Copias de seguridad automáticas y comprobadas.** No solo que existan, sino que alguien compruebe de vez en cuando que realmente se pueden restaurar. Una copia que falla en el momento de usarla no sirve de nada.
 

@@ -1,14 +1,14 @@
 ---
 layout: ../../layouts/BlogPost.astro
 title: "Web a medida o plantilla: cuál le conviene a tu negocio"
-description: "Plantilla o web a medida: las preguntas que hago a cada cliente para decidir, ejemplos de clínicas y despachos y las señales de que tu plantilla se queda corta."
+description: "Plantilla o web a medida: las preguntas clave para decidir, ejemplos de clínicas y despachos y las señales de que tu plantilla se queda corta."
 date: "2026-11-23"
 tag: "Negocios"
 # image: "/img/web-a-medida-o-plantilla.webp"  # Descomentar cuando exista el archivo en public/img/
 draft: true
 ---
 
-Cuando alguien me escribe pidiendo "una web a medida", la primera pregunta que le hago casi nunca es sobre diseño. Es: "¿qué tiene que hacer tu web que no pueda hacer una plantilla?". Muchas veces la respuesta es "nada en especial", y ahí mismo le ahorro dinero: no necesita desarrollo a medida, necesita una buena plantilla bien configurada.
+Si estás pensando en "una web a medida", la primera pregunta no debería ser sobre diseño. Debería ser: "¿qué tiene que hacer mi web que no pueda hacer una plantilla?". Muchas veces la respuesta honesta es "nada en especial", y ahí mismo te ahorras dinero: no necesitas desarrollo a medida, necesitas una buena plantilla bien configurada.
 
 Lo digo siendo yo quien construye software a medida: no todo el mundo lo necesita, y vender desarrollo a medida a quien le sobra con una plantilla es un mal negocio para los dos.
 
@@ -20,7 +20,7 @@ La plantilla no es "la opción barata y peor". Es la herramienta correcta cuando
 
 ## Cuándo una plantilla se te queda corta
 
-El problema aparece cuando tu negocio tiene una lógica propia que ninguna plantilla contempla. Algunas señales que veo repetirse:
+El problema aparece cuando tu negocio tiene una lógica propia que ninguna plantilla contempla. Estas son las señales más claras:
 
 **Tu proceso de venta o reserva tiene reglas específicas.** Si necesitas que un cliente reserve varios recursos a la vez (una sala y un terapeuta, por ejemplo), que se apliquen descuentos según condiciones concretas, o que el sistema sepa cosas de tu negocio que ningún plugin genérico contempla, estás forzando una herramienta a hacer algo para lo que no está pensada. Funciona a medias, con parches, hasta que un día deja de funcionar y nadie sabe arreglarlo.
 
@@ -30,9 +30,9 @@ El problema aparece cuando tu negocio tiene una lógica propia que ninguna plant
 
 **Ya has intentado forzar una plantilla y se te ha quedado pequeña.** Si llevas meses añadiendo plugin tras plugin para que haga algo que no estaba pensado para hacer, y cada plugin nuevo rompe algo que funcionaba, ese es el momento de parar y construir sobre una base pensada para lo que realmente necesitas, no seguir añadiendo parches.
 
-## Tres ejemplos de negocios reales
+## Tres ejemplos para verlo claro
 
-Para que se vea más claro, así suelen caer los negocios con los que hablo:
+Así suelen caer algunos negocios típicos:
 
 - **Peluquería o centro de estética con agenda en Booksy o Treatwell.** Plantilla. La reserva ya la resuelve la agenda que usan; la web solo tiene que enseñar el trabajo y llevar a reservar.
 - **Despacho de abogados o asesoría.** Plantilla para la web pública casi siempre. Pasa a medida cuando quieren un área privada donde cada cliente vea el estado de su expediente o sus documentos, porque eso ya es software, no una web.
@@ -44,8 +44,8 @@ El error no es elegir plantilla ni elegir medida. El error es decidirlo por pres
 
 Mirar a un año vista también significa contar lo que cuesta después: cualquiera de las dos opciones necesita actualizaciones y alguien que la vigile. Te explico [qué incluye un mantenimiento web y cuánto cuesta](/blog/mantenimiento-web-que-incluye-y-cuanto-deberias-pagar/), y si quieres rangos de precio de cada opción, aquí tienes [cuánto cuesta una web para tu negocio](/blog/cuanto-cuesta-una-web-para-tu-negocio/).
 
-## Cómo lo decido yo con un cliente nuevo
+## Cómo decidirlo en tu caso
 
-Le pido que me explique su proceso real, de principio a fin, no cómo quiere que se vea la web. Si ese proceso es estándar, plantilla. Si tiene una pieza concreta que ninguna herramienta genérica resuelve bien, medida. A veces la respuesta es mixta: una web sencilla con plantilla, y un sistema a medida por detrás solo para esa pieza concreta que de verdad lo necesita.
+Olvídate un momento de cómo quieres que se vea la web y escribe tu proceso real, de principio a fin: cómo te encuentra un cliente, cómo reserva o compra, qué pasa después. Si ese proceso es estándar, plantilla. Si tiene una pieza concreta que ninguna herramienta genérica resuelve bien, medida. A veces la respuesta es mixta: una web sencilla con plantilla, y un sistema a medida por detrás solo para esa pieza concreta que de verdad lo necesita.
 
 Si no tienes claro en qué lado caes, cuéntame cómo funciona tu negocio y te doy una opinión honesta, aunque la respuesta sea que no necesitas [desarrollo de software a medida](/servicios/producto-a-medida/) y te baste con una [web para tu negocio bien hecha](/servicios/web-para-negocios/). [Escríbeme y lo hablamos](/contacto/).
