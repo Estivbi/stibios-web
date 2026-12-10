@@ -2,10 +2,10 @@
 layout: ../../layouts/BlogPost.astro
 title: "Página web para peluquería o clínica: qué debe tener"
 description: "Qué debe tener la web de una peluquería, clínica o centro de estética para llenar la agenda: reserva online, velocidad, reseñas y Google. Y en qué no gastar."
-date: "2026-11-23"
+date: "2026-12-10"
 tag: "Negocios"
-# image: "/img/web-peluqueria-clinica.webp"  # Descomentar cuando exista el archivo en public/img/
-draft: true
+image: "/img/web-peluqueria-clinica.webp"
+draft: false
 ---
 
 Cuando una peluquería o una clínica decide hacerse una web, lo habitual es pensar en "una web como la de la competencia". Pero ¿qué tiene esa web que a la tuya le falta? Muchas fotos, una animación al entrar, quizás un vídeo de fondo. Lo que no se ve desde fuera es si esa web le trae una sola cita.

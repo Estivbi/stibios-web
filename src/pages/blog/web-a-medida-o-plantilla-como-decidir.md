@@ -2,10 +2,10 @@
 layout: ../../layouts/BlogPost.astro
 title: "Web a medida o plantilla: cuál le conviene a tu negocio"
 description: "Plantilla o web a medida: las preguntas clave para decidir, ejemplos de clínicas y despachos y las señales de que tu plantilla se queda corta."
-date: "2026-11-23"
+date: "2026-12-10"
 tag: "Negocios"
-# image: "/img/web-a-medida-o-plantilla.webp"  # Descomentar cuando exista el archivo en public/img/
-draft: true
+image: "/img/web-a-medida-o-plantilla.webp"
+draft: false
 ---
 
 Si estás pensando en "una web a medida", la primera pregunta no debería ser sobre diseño. Debería ser: "¿qué tiene que hacer mi web que no pueda hacer una plantilla?". Muchas veces la respuesta honesta es "nada en especial", y ahí mismo te ahorras dinero: no necesitas desarrollo a medida, necesitas una buena plantilla bien configurada.
