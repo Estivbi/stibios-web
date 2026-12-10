@@ -2,10 +2,10 @@
 layout: ../../layouts/BlogPost.astro
 title: "Mantenimiento web: qué incluye y cuánto cuesta al mes"
 description: "Cuánto cuesta el mantenimiento de una web (de 30 a 80 € al mes para un negocio local), qué debe incluir, qué no y cómo detectar un contrato que no cubre nada."
-date: "2026-11-23"
+date: "2026-12-10"
 tag: "Negocios"
-# image: "/img/mantenimiento-web.webp"  # Descomentar cuando exista el archivo en public/img/
-draft: true
+image: "/img/mantenimiento-web.webp"
+draft: false
 ---
 
 "Mi web ya está hecha, ¿por qué me cobran todos los meses?" Es una pregunta muy habitual, y es razonable si nadie te ha explicado antes qué es el mantenimiento web y por qué no es opcional, aunque tu web lleve meses sin que la toques.
