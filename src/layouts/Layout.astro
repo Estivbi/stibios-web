@@ -86,10 +86,28 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site || "https://www.stib
 			<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5536020437664986" crossorigin="anonymous"></script>
 		)}
 
-		<!-- Google tag (gtag.js): la cola se crea ya, pero el script se descarga cuando el navegador queda libre tras la carga -->
+		<!-- Google tag (gtag.js): la cola se crea ya, pero el script se descarga cuando el navegador queda libre tras la carga.
+		     Consent Mode v2: todo denegado hasta que la persona acepta en CookieBanner; si ya aceptó antes, se respeta. -->
 		<script is:inline>
 		window.dataLayer = window.dataLayer || [];
 		function gtag(){dataLayer.push(arguments);}
+		gtag('consent', 'default', {
+			analytics_storage: 'denied',
+			ad_storage: 'denied',
+			ad_user_data: 'denied',
+			ad_personalization: 'denied',
+			wait_for_update: 500
+		});
+		try {
+			if (localStorage.getItem('cookie-consent') === 'granted') {
+				gtag('consent', 'update', {
+					analytics_storage: 'granted',
+					ad_storage: 'granted',
+					ad_user_data: 'granted',
+					ad_personalization: 'granted'
+				});
+			}
+		} catch (e) {}
 		gtag('js', new Date());
 		gtag('config', 'G-Q05VJ2JTT2');
 		(function () {
