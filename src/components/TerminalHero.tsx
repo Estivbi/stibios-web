@@ -43,7 +43,7 @@ export default function TerminalHero() {
       </a>
 
       <a
-        href="/#casos-exito"
+        href="/#proyectos"
         onMouseMove={(e) => handleMouseMove(e, 1)}
         onMouseLeave={() => setHoveredButton(null)}
         className="group relative px-8 py-3.5 bg-white/[0.01] rounded-lg overflow-hidden transition-all duration-300 border border-white/10 hover:border-white/30 flex items-center gap-3 hover:bg-white/5"

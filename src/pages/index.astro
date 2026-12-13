@@ -3,16 +3,22 @@ import Layout from '../layouts/Layout.astro';
 import TerminalHero from '../components/TerminalHero';
 import Footer from '../components/Footer.astro';
 import StarsBackground from '../components/StarsBackground.astro';
-import CustomDevelopment from '../components/CustomDevelopment.astro';
-import ExploreMore from '../components/ExploreMore.astro';
 import QueHacemos from '../components/QueHacemos.astro';
+import ProyectosHome from '../components/ProyectosHome.astro';
+import ComoTrabajo from '../components/ComoTrabajo.astro';
+import IaSinMagia from '../components/IaSinMagia.astro';
+import { porCategoria, proyectosPublicados } from '../lib/proyectos';
 import { Picture } from 'astro:assets';
 import heroBackgroundImage from '../assets/img2.jpg';
+
+// Cifras que salen del catálogo, no escritas a mano: se pueden comprobar.
+const totalPublicados = proyectosPublicados.length;
+const totalHechosPara = porCategoria('hecho-para').length;
 ---
 
 <Layout
     title="Desarrollo Web y Automatización con IA para Negocios"
-    description="Creo webs y automatizo tareas con IA para peluquerías, clínicas y negocios pequeños en España. Sin agencias ni plantillas — hablas directamente conmigo."
+    description="Soy Carol, programadora full stack. Mira mis proyectos reales (webs, apps y herramientas con IA) y pídeme algo parecido para tu negocio, hablando directamente conmigo."
 >
     
     <StarsBackground />
@@ -43,33 +49,38 @@ import heroBackgroundImage from '../assets/img2.jpg';
 		{/* Static SSR content — visible immediately to crawlers */}
 		<div class="relative z-10 w-full max-w-5xl mx-auto px-4 text-center flex flex-col items-center pt-48">
 			{/* Positioning pill */}
-			<div class="inline-flex items-center gap-2 text-stibios-accent text-xs font-mono mb-8 border border-stibios-accent/20 px-4 py-1.5 rounded-full bg-stibios-accent/5">
-				<div class="w-1.5 h-1.5 rounded-full bg-stibios-accent animate-pulse"></div>
-				Software para negocios reales · Creadores · PYMES
+			<div class="inline-flex items-center gap-2 text-stibios-accent-text text-xs font-mono mb-8 border border-stibios-accent/20 px-4 py-1.5 rounded-full bg-stibios-accent/5">
+				<div class="w-1.5 h-1.5 rounded-full bg-stibios-accent motion-safe:animate-pulse"></div>
+				Carol · programadora full stack · Stibios Labs
 			</div>
 
 			<h1 class="text-5xl md:text-8xl font-bold mb-6 tracking-tighter leading-[1.1] md:leading-[1.1]">
-				<span class="block text-white">Tu negocio merece</span>
-				<span class="block text-transparent bg-clip-text bg-gradient-to-r from-stibios-accent via-stibios-purple to-stibios-accent bg-[length:200%_auto] animate-shimmer pb-2">
-					software de verdad
+				<span class="block text-white">Mira lo que construyo.</span>
+				<span class="block text-transparent bg-clip-text bg-gradient-to-r from-stibios-accent via-stibios-purple to-stibios-accent bg-[length:200%_auto] motion-safe:animate-shimmer pb-2">
+					Pídeme el tuyo.
 				</span>
 			</h1>
 
 			<p class="text-stibios-dim text-lg md:text-xl max-w-2xl mb-10 leading-relaxed text-center mx-auto">
-				Construyo productos digitales para peluquerías, creadores, clínicas y negocios con ambición.
-				Sin agencias intermediarias. Sin plantillas. Código y estrategia a medida.
+				Hago webs para negocios, portfolios y productos a medida, también con IA.
+				Aquí tienes mis proyectos reales: si quieres algo parecido, hablas directamente conmigo.
 			</p>
 
-			{/* Quick stats */}
-			<div class="flex flex-wrap justify-center gap-8 mb-12 font-mono text-xs text-stibios-dim/70">
+			{/* Datos comprobables: salen de src/lib/proyectos.ts */}
+			<div class="flex flex-wrap justify-center gap-8 mb-12 font-mono text-xs text-stibios-dim">
 				<div class="flex flex-col items-center gap-1">
-					<span class="text-white text-2xl font-bold">+20</span>
-					<span>proyectos entregados</span>
+					<span class="text-white text-2xl font-bold">{totalPublicados}</span>
+					<span>proyectos publicados</span>
 				</div>
 				<div class="w-px h-10 bg-stibios-border self-center hidden sm:block"></div>
 				<div class="flex flex-col items-center gap-1">
-					<span class="text-stibios-accent text-2xl font-bold">3</span>
-					<span>productos propios</span>
+					<span class="text-stibios-accent-text text-2xl font-bold">{totalHechosPara}</span>
+					<span>webs hechas para otras personas</span>
+				</div>
+				<div class="w-px h-10 bg-stibios-border self-center hidden sm:block"></div>
+				<div class="flex flex-col items-center gap-1">
+					<span class="text-stibios-purple-text text-2xl font-bold">1</span>
+					<span>persona: yo</span>
 				</div>
 			</div>
 
@@ -79,8 +90,9 @@ import heroBackgroundImage from '../assets/img2.jpg';
 	</section>
 
 	<QueHacemos />
-    <CustomDevelopment />
-    <ExploreMore />
-    <Footer />
+	<ProyectosHome />
+	<ComoTrabajo />
+	<IaSinMagia />
+	<Footer />
 
 </Layout>

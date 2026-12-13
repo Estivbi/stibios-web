@@ -1,206 +1,165 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Footer from '../components/Footer.astro';
-import { Video, Bot, Trophy } from 'lucide-react';
+import ProjectCard from '../components/ProjectCard.astro';
+import { ArrowRight, Instagram, Check, X } from 'lucide-react';
+import { SITE_URL, personRef } from '../lib/schema';
+import { porCategoria, INSTAGRAM_HANDLE, INSTAGRAM_URL } from '../lib/proyectos';
 
-const agentesSchema = {
-  "@context": "https://schema.org",
-  "@type": "CollectionPage",
-  "name": "Agentes IA - Soluciones Técnicas de Stibios Labs",
-  "description": "Plataformas de IA y automatización desarrolladas por Stibios Labs. Identica (clonación IA), Trend Agent (análisis predictivo) y Padelmix (app deportiva).",
-  "url": "https://www.stibios.com/agentes-ia/"
+const url = `${SITE_URL}/agentes-ia/`;
+const proyectosIa = porCategoria('ia');
+
+const paginaSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'IA sin humo: proyectos de inteligencia artificial de Carol',
+  description:
+    'Proyectos de IA y automatización de Carol (Stibios Labs) con su estado real: Influ IA, Stibios Agents y Trend Agent, y la serie "IA sin magia" de Instagram.',
+  url,
+  author: personRef,
 };
 
 const breadcrumbSchema = {
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://www.stibios.com/" },
-    { "@type": "ListItem", "position": 2, "name": "Agentes IA", "item": "https://www.stibios.com/agentes-ia/" }
-  ]
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Inicio', item: `${SITE_URL}/` },
+    { '@type': 'ListItem', position: 2, name: 'IA', item: url },
+  ],
 };
+
+const siTiene = [
+  'Tareas repetitivas con texto: clasificar correos, resumir documentos, redactar borradores',
+  'Buscar información en tus propios documentos o en tu web',
+  'Avisos automáticos cuando pasa algo que te importa',
+];
+const noTiene = [
+  'Sustituir a una persona que toma decisiones delicadas',
+  'Procesos que fallan si la IA se equivoca una vez de cada cien',
+  'Problemas que se arreglan con una hoja de cálculo bien hecha',
+];
 ---
 
 <Layout
-  title="Agentes IA y Productos Propios"
-  description="Identica, Trend Agent y Padelmix: productos propios de inteligencia artificial y automatización que estoy construyendo, con su estado real de desarrollo."
+  title="IA sin humo: agentes y proyectos de inteligencia artificial"
+  description="Lo que construyo con IA, con su estado real: Influ IA (vídeo con tu cara y tu voz), Stibios Agents y Trend Agent. Y la serie «IA sin magia» de Instagram para entender la IA sin humo."
 >
-  <script type="application/ld+json" set:html={JSON.stringify(agentesSchema)} />
+  <script type="application/ld+json" set:html={JSON.stringify(paginaSchema)} />
   <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
 
-  <!-- Hero -->
-  <section class="pt-32 pb-20 px-6 max-w-5xl mx-auto relative">
-    <div class="absolute top-1/4 left-1/2 -translate-x-1/2 w-full h-96 bg-stibios-accent/3 blur-[120px] rounded-lg pointer-events-none z-0"></div>
-    <div class="relative z-10 space-y-8 text-center max-w-3xl mx-auto">
-      <nav class="text-xs font-mono text-stibios-dim flex items-center justify-center gap-2" aria-label="Breadcrumb">
-        <a href="/" class="hover:text-stibios-accent transition-colors">Inicio</a>
-        <span>/</span>
-        <span class="text-stibios-text">Agentes IA</span>
+  <section class="pt-32 md:pt-40 pb-14 px-4">
+    <div class="max-w-6xl mx-auto">
+      <nav class="text-xs font-mono text-stibios-dim flex items-center gap-2 mb-6" aria-label="Breadcrumb">
+        <a href="/" class="hover:text-stibios-accent-text transition-colors">Inicio</a>
+        <span aria-hidden="true">/</span>
+        <span class="text-stibios-text" aria-current="page">IA</span>
       </nav>
-      <div class="inline-flex items-center gap-2 text-stibios-accent text-xs font-mono border border-stibios-accent/20 px-3 py-1 rounded-lg bg-stibios-accent/3">
-        <div class="w-2 h-2 rounded-lg bg-stibios-accent animate-pulse"></div>
-        SOLUCIONES TÉCNICAS
-      </div>
-      <h1 class="text-4xl md:text-6xl font-bold tracking-tighter text-white">
-        Agentes IA y Plataformas Propias
+      <p class="font-mono text-xs uppercase tracking-widest text-stibios-purple-text mb-3">Inteligencia artificial</p>
+      <h1 class="text-4xl md:text-7xl font-bold text-white tracking-tighter max-w-4xl">
+        IA sin humo
       </h1>
-      <p class="text-stibios-dim text-lg leading-relaxed max-w-2xl mx-auto">
-        Soluciones de inteligencia artificial y automatización desarrolladas por Stibios Labs. Productos en desarrollo enfocados en resolver problemas reales con tecnología de vanguardia.
+      <p class="text-stibios-dim text-lg md:text-xl leading-relaxed max-w-2xl mt-6">
+        Construyo herramientas con IA y explico en Instagram cómo funcionan por dentro. Aquí tienes lo que estoy haciendo,
+        con su estado real, y cuándo tiene sentido usar IA en un negocio.
       </p>
     </div>
   </section>
 
-  <!-- Productos -->
-  <section class="py-24 px-6 max-w-6xl mx-auto">
-    <div class="space-y-8">
-
-      <!-- Identica -->
-      <article class="bg-stibios-surface border border-stibios-border rounded-2xl p-8 md:p-12">
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
-          <div>
-            <div class="inline-flex items-center gap-2 mb-4">
-              <div class="w-12 h-12 bg-stibios-accent/10 rounded-lg flex items-center justify-center text-stibios-accent border border-stibios-accent/20">
-                <Video size={28} />
-              </div>
-              <div>
-                <h2 class="text-2xl md:text-3xl font-bold text-white">Identica</h2>
-                <p class="text-xs font-mono text-stibios-dim">Powered by Influ-ia</p>
-              </div>
-            </div>
-            <div class="flex flex-wrap gap-2 mb-6">
-              <span class="px-3 py-1 rounded text-xs font-mono bg-stibios-accent/10 text-stibios-accent border border-stibios-accent/20 uppercase tracking-widest">
-                Clonación IA
-              </span>
-              <span class="px-3 py-1 rounded text-xs font-mono bg-stibios-accent/10 text-stibios-accent border border-stibios-accent/20 uppercase tracking-widest">
-                Contenido
-              </span>
-            </div>
-            <div class="space-y-4 text-stibios-dim leading-relaxed">
-              <p>
-                Plataforma de clonación digital con Inteligencia Artificial. Automatiza la creación de vídeos para creadores de contenido y marcas, permitiendo escalar la producción audiovisual sin depender de horas de grabación.
-              </p>
-              <p class="text-sm">
-                <strong class="text-white">Tecnología:</strong> IA generativa, procesamiento de video, síntesis de voz
-              </p>
-              <p class="text-sm">
-                <strong class="text-white">Estado:</strong> En desarrollo
-              </p>
-            </div>
-          </div>
-          <div class="bg-stibios-bg border border-stibios-border/50 rounded-lg p-6 h-64 flex items-center justify-center">
-            <div class="text-center text-stibios-dim/50">
-              <Video size={48} class="mx-auto mb-2 opacity-30" />
-              <p class="text-sm">Visualización de Identica</p>
-            </div>
-          </div>
-        </div>
-      </article>
-
-      <!-- Trend Agent -->
-      <article class="bg-stibios-surface border border-stibios-border rounded-2xl p-8 md:p-12">
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
-          <div class="md:order-2">
-            <div class="inline-flex items-center gap-2 mb-4">
-              <div class="w-12 h-12 bg-stibios-accent/10 rounded-lg flex items-center justify-center text-stibios-accent border border-stibios-accent/20">
-                <Bot size={28} />
-              </div>
-              <div>
-                <h2 class="text-2xl md:text-3xl font-bold text-white">Trend Agent</h2>
-                <p class="text-xs font-mono text-stibios-dim">Inteligencia Predictiva</p>
-              </div>
-            </div>
-            <div class="flex flex-wrap gap-2 mb-6">
-              <span class="px-3 py-1 rounded text-xs font-mono bg-stibios-accent/10 text-stibios-accent border border-stibios-accent/20 uppercase tracking-widest">
-                Agente Autónomo
-              </span>
-              <span class="px-3 py-1 rounded text-xs font-mono bg-stibios-accent/10 text-stibios-accent border border-stibios-accent/20 uppercase tracking-widest">
-                Big Data
-              </span>
-            </div>
-            <div class="space-y-4 text-stibios-dim leading-relaxed">
-              <p>
-                Agente de IA operativo 24/7 que monitoriza redes sociales, blogs y bases de datos en tiempo real. Extrae tendencias emergentes, analiza el sentimiento del mercado y genera reportes automáticos para toma de decisiones estratégicas.
-              </p>
-              <p class="text-sm">
-                <strong class="text-white">Tecnología:</strong> NLP, análisis de sentimientos, procesamiento en tiempo real, predicción con ML
-              </p>
-              <p class="text-sm">
-                <strong class="text-white">Estado:</strong> En desarrollo
-              </p>
-            </div>
-          </div>
-          <div class="md:order-1 bg-stibios-bg border border-stibios-border/50 rounded-lg p-6 h-64 flex items-center justify-center">
-            <div class="text-center text-stibios-dim/50">
-              <Bot size={48} class="mx-auto mb-2 opacity-30" />
-              <p class="text-sm">Dashboard de Trend Agent</p>
-            </div>
-          </div>
-        </div>
-      </article>
-
-      <!-- Padelmix -->
-      <article class="bg-stibios-surface border border-stibios-border rounded-2xl p-8 md:p-12">
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
-          <div>
-            <div class="inline-flex items-center gap-2 mb-4">
-              <div class="w-12 h-12 bg-stibios-accent/10 rounded-lg flex items-center justify-center text-stibios-accent border border-stibios-accent/20">
-                <Trophy size={28} />
-              </div>
-              <div>
-                <h2 class="text-2xl md:text-3xl font-bold text-white">Padelmix</h2>
-                <p class="text-xs font-mono text-stibios-dim">App Deportiva / Comunidad</p>
-              </div>
-            </div>
-            <div class="flex flex-wrap gap-2 mb-6">
-              <span class="px-3 py-1 rounded text-xs font-mono bg-stibios-accent/10 text-stibios-accent border border-stibios-accent/20 uppercase tracking-widest">
-                App Deportiva
-              </span>
-              <span class="px-3 py-1 rounded text-xs font-mono bg-stibios-accent/10 text-stibios-accent border border-stibios-accent/20 uppercase tracking-widest">
-                Comunidad
-              </span>
-            </div>
-            <div class="space-y-4 text-stibios-dim leading-relaxed">
-              <p>
-                Solución tecnológica integral para la comunidad del pádel. Reservas de pistas, organización de torneos y red social para jugadores, todo en una sola plataforma.
-              </p>
-              <p class="text-sm">
-                <strong class="text-white">Tecnología:</strong> App móvil (React Native), sistema de matchmaking, integración de pagos, red social
-              </p>
-              <p class="text-sm">
-                <strong class="text-white">Estado:</strong> Beta
-              </p>
-            </div>
-          </div>
-          <div class="bg-stibios-bg border border-stibios-border/50 rounded-lg p-6 h-64 flex items-center justify-center">
-            <div class="text-center text-stibios-dim/50">
-              <Trophy size={48} class="mx-auto mb-2 opacity-30" />
-              <p class="text-sm">Preview de Padelmix</p>
-            </div>
-          </div>
-        </div>
-      </article>
-
+  <!-- Serie de Instagram -->
+  <section class="px-4 pb-14" aria-labelledby="titulo-serie">
+    <div class="max-w-6xl mx-auto bg-stibios-surface border border-stibios-purple/30 rounded-2xl p-8 md:p-12 grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
+      <div class="md:col-span-2">
+        <p class="font-mono text-xs uppercase tracking-widest text-stibios-purple-text mb-2">Serie · {INSTAGRAM_HANDLE}</p>
+        <h2 id="titulo-serie" class="text-3xl md:text-4xl font-bold text-white tracking-tighter">IA sin magia</h2>
+        <p class="text-stibios-dim mt-4 leading-relaxed">
+          Vídeos en los que explico la IA y la programación sin humo: qué hay detrás de las herramientas
+          que se ponen de moda y qué pueden hacer de verdad.
+        </p>
+      </div>
+      <a
+        href={INSTAGRAM_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center justify-center gap-2 min-h-11 px-6 py-3 rounded-lg bg-stibios-purple text-white font-bold hover:bg-white hover:text-stibios-bg transition-colors focus-visible:outline-2 focus-visible:outline-stibios-purple-text focus-visible:outline-offset-2"
+      >
+        <Instagram size={18} aria-hidden="true" />
+        Ver la serie en Instagram
+      </a>
     </div>
   </section>
 
-  <!-- Diferenciales -->
-  <section class="py-24 px-6 max-w-4xl mx-auto">
-    <div class="text-center mb-12">
-      <h2 class="text-3xl font-bold text-white mb-4">¿Por qué estos productos?</h2>
-      <p class="text-stibios-dim">Soluciones nacidas de necesidades reales en el mercado</p>
+  <!-- Proyectos de IA -->
+  <section class="py-14 md:py-20 px-4 border-t border-stibios-border/60" aria-labelledby="titulo-proyectos-ia">
+    <div class="max-w-6xl mx-auto">
+      <p class="font-mono text-xs uppercase tracking-widest text-stibios-accent-text mb-2">Proyectos</p>
+      <h2 id="titulo-proyectos-ia" class="text-3xl md:text-4xl font-bold text-white tracking-tighter">En qué estoy trabajando</h2>
+      <p class="text-stibios-dim mt-3 mb-10 leading-relaxed max-w-2xl">
+        Ninguno es público todavía. Te enseño lo que hay y en qué punto está, sin inflarlo.
+      </p>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {proyectosIa.map((proyecto) => <ProjectCard proyecto={proyecto} />)}
+      </div>
     </div>
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-      <div class="bg-stibios-surface border border-stibios-border rounded-xl p-6">
-        <h3 class="text-white font-bold mb-2">Innovación Real</h3>
-        <p class="text-stibios-dim text-sm">No son prototipos — son productos que resuelven problemas concretos con tecnología de vanguardia.</p>
+  </section>
+
+  <!-- Cuándo sí y cuándo no -->
+  <section class="py-14 md:py-20 px-4 border-t border-stibios-border/60" aria-labelledby="titulo-cuando">
+    <div class="max-w-6xl mx-auto">
+      <p class="font-mono text-xs uppercase tracking-widest text-stibios-accent-text mb-2">Para tu negocio</p>
+      <h2 id="titulo-cuando" class="text-3xl md:text-4xl font-bold text-white tracking-tighter mb-10">Cuándo te ayuda la IA y cuándo no</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-stibios-surface border border-stibios-border rounded-2xl p-6 md:p-8">
+          <h3 class="text-lg font-bold text-white mb-4">Suele merecer la pena</h3>
+          <ul class="space-y-3">
+            {siTiene.map((t) => (
+              <li class="flex items-start gap-3 text-sm text-stibios-dim leading-relaxed">
+                <Check size={18} className="text-emerald-300 shrink-0 mt-0.5" aria-hidden="true" />
+                {t}
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div class="bg-stibios-surface border border-stibios-border rounded-2xl p-6 md:p-8">
+          <h3 class="text-lg font-bold text-white mb-4">Mejor sin IA</h3>
+          <ul class="space-y-3">
+            {noTiene.map((t) => (
+              <li class="flex items-start gap-3 text-sm text-stibios-dim leading-relaxed">
+                <X size={18} className="text-amber-200 shrink-0 mt-0.5" aria-hidden="true" />
+                {t}
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
-      <div class="bg-stibios-surface border border-stibios-border rounded-xl p-6">
-        <h3 class="text-white font-bold mb-2">Desarrollados In-House</h3>
-        <p class="text-stibios-dim text-sm">Construidos completamente por Stibios Labs con control total sobre arquitectura, seguridad y escalabilidad.</p>
-      </div>
-      <div class="bg-stibios-surface border border-stibios-border rounded-xl p-6">
-        <h3 class="text-white font-bold mb-2">Disponibles Pronto</h3>
-        <p class="text-stibios-dim text-sm">En desarrollo activo. Si te interesa participar en beta o colaborar, podemos hablar.</p>
+      <p class="text-stibios-dim mt-8 leading-relaxed">
+        ¿Quieres leer más? En el blog tengo artículos sobre
+        <a href="/blog/agentes-ia-pequenos-negocios/" class="text-stibios-accent-text underline underline-offset-4 hover:text-white">agentes de IA para pequeños negocios</a>
+        y
+        <a href="/blog/automatizacion-para-pequenos-negocios/" class="text-stibios-accent-text underline underline-offset-4 hover:text-white">automatización</a>.
+      </p>
+    </div>
+  </section>
+
+  <section class="py-20 px-4">
+    <div class="max-w-3xl mx-auto text-center bg-stibios-surface border border-stibios-border rounded-2xl p-8 md:p-12">
+      <h2 class="text-3xl font-bold text-white tracking-tighter">¿Quieres automatizar algo con IA?</h2>
+      <p class="text-stibios-dim mt-4 leading-relaxed">
+        Cuéntame qué tarea te quita tiempo. Si la IA te ayuda, te propongo cómo; si no, también te lo digo.
+      </p>
+      <div class="flex flex-col sm:flex-row justify-center gap-3 mt-8">
+        <a
+          href="/contacto/"
+          class="inline-flex items-center justify-center gap-2 min-h-11 px-6 rounded-lg bg-stibios-accent text-stibios-bg font-bold hover:bg-white transition-colors"
+        >
+          Cuéntamelo
+          <ArrowRight size={16} aria-hidden="true" />
+        </a>
+        <a
+          href="/servicios/producto-a-medida/"
+          class="inline-flex items-center justify-center min-h-11 px-6 rounded-lg border border-stibios-border text-white font-bold hover:border-stibios-accent transition-colors"
+        >
+          Producto a medida
+        </a>
       </div>
     </div>
   </section>
