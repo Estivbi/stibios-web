@@ -4,17 +4,23 @@ import Footer from '../components/Footer.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import { ArrowRight, Instagram, Check, X } from 'lucide-react';
 import { SITE_URL, personRef } from '../lib/schema';
-import { porCategoria, INSTAGRAM_HANDLE, INSTAGRAM_URL } from '../lib/proyectos';
+import { proyectos, porCategoria, INSTAGRAM_HANDLE, INSTAGRAM_URL } from '../lib/proyectos';
 
 const url = `${SITE_URL}/agentes-ia/`;
-const proyectosIa = porCategoria('ia');
+const finanzas = proyectos.find((p) => p.slug === 'finanzas');
+const finanzasConIa = finanzas && {
+  ...finanzas,
+  resumen:
+    'Finanzas personales 100 % locales con un asistente de IA opcional que corre en tu ordenador con Ollama: tus extractos no salen de casa.',
+};
+const proyectosIa = [...(finanzasConIa ? [finanzasConIa] : []), ...porCategoria('ia')];
 
 const paginaSchema = {
   '@context': 'https://schema.org',
   '@type': 'CollectionPage',
   name: 'IA sin humo: proyectos de inteligencia artificial de Carol',
   description:
-    'Proyectos de IA y automatización de Carol (Stibios Labs) con su estado real: Influ IA, Stibios Agents y Trend Agent, y la serie "IA sin magia" de Instagram.',
+    'Proyectos de IA y automatización de Carol (Stibios Labs) con su estado real: finanzas con IA local (Ollama), Influ IA y Stibios Agents, y la serie "IA sin magia" de Instagram.',
   url,
   author: personRef,
 };
@@ -42,7 +48,7 @@ const noTiene = [
 
 <Layout
   title="IA sin humo: agentes y proyectos de inteligencia artificial"
-  description="Lo que construyo con IA, con su estado real: Influ IA (vídeo con tu cara y tu voz), Stibios Agents y Trend Agent. Y la serie «IA sin magia» de Instagram para entender la IA sin humo."
+  description="Lo que construyo con IA, con su estado real: finanzas con IA local, Influ IA (vídeo con tu cara y tu voz) y Stibios Agents. Y la serie «IA sin magia» de Instagram para entender la IA sin humo."
 >
   <script type="application/ld+json" set:html={JSON.stringify(paginaSchema)} />
   <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
@@ -94,7 +100,7 @@ const noTiene = [
       <p class="font-mono text-xs uppercase tracking-widest text-stibios-accent-text mb-2">Proyectos</p>
       <h2 id="titulo-proyectos-ia" class="text-3xl md:text-4xl font-bold text-white tracking-tighter">En qué estoy trabajando</h2>
       <p class="text-stibios-dim mt-3 mb-10 leading-relaxed max-w-2xl">
-        Ninguno es público todavía. Te enseño lo que hay y en qué punto está, sin inflarlo.
+        finanzas ya se puede usar con IA en local. Los otros dos aún no son públicos: te enseño lo que hay y en qué punto está, sin inflarlo.
       </p>
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {proyectosIa.map((proyecto) => <ProjectCard proyecto={proyecto} />)}

@@ -83,7 +83,7 @@ export const proyectos: Proyecto[] = [
     estado: 'live',
     url: '/proyectos/finanzas/',
     pagina: '/proyectos/finanzas/',
-    stack: ['Rust', 'React', 'TypeScript', 'SQLite'],
+    stack: ['Rust', 'React', 'TypeScript', 'SQLite', 'Ollama'],
     imagen: finanzas,
     imagenAlt: 'Captura de finanzas: resumen del margen libre del mes',
     servicio: PRODUCTO,
@@ -231,16 +231,6 @@ export const proyectos: Proyecto[] = [
     categoria: 'ia',
     estado: 'dev',
     stack: ['Python', 'FastAPI', 'TypeScript'],
-    servicio: PRODUCTO,
-  },
-  {
-    slug: 'trend-agent',
-    nombre: 'Trend Agent',
-    resumen:
-      'Idea en la que voy a trabajar: un agente que vigila redes, blogs y fuentes de datos, detecta tendencias y te manda un informe.',
-    categoria: 'ia',
-    estado: 'idea',
-    stack: ['Agentes de IA'],
     servicio: PRODUCTO,
   },
 
