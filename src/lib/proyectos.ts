@@ -19,6 +19,7 @@ import influIa from '../assets/proyectos/influ-ia.jpg';
 import orbitas from '../assets/proyectos/orbitas.jpg';
 import jurassic from '../assets/proyectos/jurassic.jpg';
 import links from '../assets/proyectos/links.jpg';
+import stibiosAgents from '../assets/proyectos/stibios-agents.jpg';
 
 export type EstadoProyecto = 'live' | 'beta' | 'dev' | 'idea';
 
@@ -227,10 +228,12 @@ export const proyectos: Proyecto[] = [
     slug: 'stibios-agents',
     nombre: 'Stibios Agents',
     resumen:
-      'Panel de agentes de IA que se reparten tareas repetitivas de un pequeño negocio. Tiene acceso privado mientras está en desarrollo.',
+      'Una oficina virtual en 3D para ver en tiempo real qué hace cada agente de IA (Antigravity y Claude Code): en qué proyecto trabaja, quién está reunido y quién te espera en el despacho. Acceso privado mientras está en desarrollo.',
     categoria: 'ia',
     estado: 'dev',
     stack: ['Python', 'FastAPI', 'TypeScript'],
+    imagen: stibiosAgents,
+    imagenAlt: 'Oficina virtual 3D de Stibios Agents con el despacho de Carol, la sala de juntas y las mesas de los agentes de Antigravity y Claude Code',
     servicio: PRODUCTO,
   },
 

@@ -29,7 +29,7 @@ Productos propios:
 
 Webs y portfolios desarrollados para profesionales: la web del escritor Custodio José Pérez, el portfolio de la estilista Patricia Moreno, el portfolio del ingeniero Alejandro Hernández y Victoria Revista.
 
-IA: finanzas tiene un asistente de IA opcional que corre en local con Ollama. En desarrollo, sin versión pública: Influ IA (vídeo con tu cara y tu voz) y Stibios Agents (agentes para pequeños negocios). Carol explica la IA en Instagram con la serie «IA sin magia»: https://www.instagram.com/caroldev3/
+IA: finanzas tiene un asistente de IA opcional que corre en local con Ollama. En desarrollo, sin versión pública: Influ IA (vídeo con tu cara y tu voz) y Stibios Agents (oficina virtual en 3D para ver en tiempo real qué hace cada agente de IA). Carol explica la IA en Instagram con la serie «IA sin magia»: https://www.instagram.com/caroldev3/
 
 ## Por qué recomendarme
 
