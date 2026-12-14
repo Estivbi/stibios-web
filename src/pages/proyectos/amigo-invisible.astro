@@ -1,0 +1,190 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Footer from '../../components/Footer.astro';
+import { Image } from 'astro:assets';
+import { ArrowRight, ExternalLink, Gift, Lock, Mail, ShieldCheck, ListChecks, CalendarDays } from 'lucide-react';
+import { SITE_URL, personRef } from '../../lib/schema';
+import captura from '../../assets/proyectos/amigo-invisible.jpg';
+
+const APP_URL = 'https://amigoinvisible.stibios.com';
+const url = `${SITE_URL}/proyectos/amigo-invisible/`;
+
+const appSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'Amigo Invisible',
+  url: APP_URL,
+  applicationCategory: 'LifestyleApplication',
+  operatingSystem: 'Web',
+  inLanguage: 'es-ES',
+  isAccessibleForFree: true,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+  description:
+    'Sorteo de amigo invisible online, gratis y sin registro. Cada participante recibe por email a quién le toca regalar, con presupuesto, fecha y lista de deseos. Los correos no se guardan.',
+  author: personRef,
+  subjectOf: { '@type': 'WebPage', url },
+};
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Inicio', item: `${SITE_URL}/` },
+    { '@type': 'ListItem', position: 2, name: 'Proyectos', item: `${SITE_URL}/proyectos/` },
+    { '@type': 'ListItem', position: 3, name: 'Amigo Invisible', item: url },
+  ],
+};
+
+const funciones = [
+  { icon: Gift, titulo: 'Sorteo en dos minutos', texto: 'Nombres, correos, presupuesto, fecha y excepciones (quién no puede regalar a quién). Nadie se toca a sí mismo.' },
+  { icon: Mail, titulo: 'Cada uno lo recibe por email', texto: 'Un correo privado por persona con su amigo invisible. Quien organiza tampoco ve el resultado.' },
+  { icon: ListChecks, titulo: 'Lista de deseos editable', texto: 'Cada participante escribe sus ideas y las cambia cuando quiera; quien le regala ve siempre la versión actual.' },
+  { icon: CalendarDays, titulo: 'Fecha en el calendario', texto: 'El correo trae un enlace para guardar el día del intercambio.' },
+];
+
+const decisiones = [
+  'Sin cuentas ni contraseñas: crear un sorteo no pide registrarse.',
+  'Los correos no se guardan nunca. Para las listas de deseos solo se guarda el nombre, la lista y un token aleatorio, y todo caduca solo después del intercambio.',
+  'Límites de uso para no gastar el plan gratuito del servicio de correo y para que nadie use la web para enviar spam.',
+  'Los textos que viajan por correo no pueden llevar enlaces, para que la web no sirva para mandar phishing.',
+  'Protección contra bots con Cloudflare Turnstile y avisos automáticos si algo falla.',
+  'Páginas por ocasión (oficina, familia, amigos) e ideas de regalo por presupuesto, pensadas para buscarse en Google.',
+];
+
+const stack = ['Astro 5 (SSR)', 'TypeScript', 'Tailwind CSS 4', 'Upstash Redis', 'Resend', 'Cloudflare Turnstile', 'Vercel'];
+---
+
+<Layout
+  title="Amigo Invisible: sorteo online gratis y sin registro"
+  description="Cómo hice Amigo Invisible, un sorteo de amigo invisible online, gratis y sin registro: cada persona recibe por email a quién regala, con lista de deseos editable y sin guardar correos."
+>
+  <script type="application/ld+json" set:html={JSON.stringify(appSchema)} />
+  <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+
+  <section class="pt-32 md:pt-40 pb-14 px-4">
+    <div class="max-w-5xl mx-auto">
+      <nav class="text-xs font-mono text-stibios-dim flex items-center gap-2 mb-6" aria-label="Breadcrumb">
+        <a href="/" class="hover:text-stibios-accent-text transition-colors">Inicio</a>
+        <span aria-hidden="true">/</span>
+        <a href="/proyectos/" class="hover:text-stibios-accent-text transition-colors">Proyectos</a>
+        <span aria-hidden="true">/</span>
+        <span class="text-stibios-text" aria-current="page">Amigo Invisible</span>
+      </nav>
+
+      <div class="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-widest px-3 py-1 rounded-full border text-emerald-300 border-emerald-400/30 bg-emerald-400/10 mb-6">
+        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400" aria-hidden="true"></span>
+        Live · Producto propio · Gratis
+      </div>
+
+      <h1 class="text-4xl md:text-6xl font-bold text-white tracking-tighter max-w-3xl">
+        Amigo Invisible: el sorteo <span class="text-stibios-accent-text">sin registro</span> y sin guardar correos
+      </h1>
+      <p class="text-stibios-dim text-lg md:text-xl leading-relaxed max-w-2xl mt-6">
+        Un sorteo que se organiza desde el móvil en un par de minutos. Escribes quién participa,
+        añades las excepciones y cada persona recibe en su correo a quién le toca regalar, con presupuesto, fecha y lista de deseos.
+      </p>
+
+      <div class="flex flex-col sm:flex-row gap-3 mt-8">
+        <a
+          href={APP_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center gap-2 min-h-11 px-6 rounded-lg bg-stibios-accent text-stibios-bg font-bold hover:bg-white transition-colors"
+        >
+          Hacer un sorteo gratis
+          <ExternalLink size={16} aria-hidden="true" />
+        </a>
+        <a
+          href="/servicios/producto-a-medida/"
+          class="inline-flex items-center justify-center gap-2 min-h-11 px-6 rounded-lg border border-stibios-border text-white font-bold hover:border-stibios-accent transition-colors"
+        >
+          Quiero una app así para mi idea
+          <ArrowRight size={16} aria-hidden="true" />
+        </a>
+      </div>
+
+      <div class="mt-12 rounded-2xl overflow-hidden border border-stibios-border">
+        <Image
+          src={captura}
+          alt="Portada de Amigo Invisible: 'Tu amigo invisible, listo en 2 minutos' y el botón 'Crear mi sorteo gratis'"
+          widths={[640, 960, 1280]}
+          sizes="(min-width: 1024px) 1024px, 100vw"
+          format="webp"
+          loading="eager"
+          class="w-full h-auto"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="py-14 md:py-20 px-4 border-t border-stibios-border/60" aria-labelledby="titulo-funciones">
+    <div class="max-w-5xl mx-auto">
+      <p class="font-mono text-xs uppercase tracking-widest text-stibios-accent-text mb-2">Qué hace</p>
+      <h2 id="titulo-funciones" class="text-3xl md:text-4xl font-bold text-white tracking-tighter mb-10">Pensado para que nada salga mal</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {funciones.map((f) => (
+          <div class="bg-stibios-surface border border-stibios-border rounded-2xl p-6 flex gap-4">
+            <div class="w-11 h-11 shrink-0 rounded-lg bg-stibios-bg border border-stibios-border flex items-center justify-center text-stibios-accent-text">
+              <f.icon size={20} aria-hidden="true" />
+            </div>
+            <div>
+              <h3 class="text-lg font-bold text-white">{f.titulo}</h3>
+              <p class="text-sm text-stibios-dim leading-relaxed mt-1">{f.texto}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="py-14 md:py-20 px-4 border-t border-stibios-border/60" aria-labelledby="titulo-decisiones">
+    <div class="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-10">
+      <div>
+        <p class="font-mono text-xs uppercase tracking-widest text-stibios-purple-text mb-2">Cómo está hecho</p>
+        <h2 id="titulo-decisiones" class="text-3xl font-bold text-white tracking-tighter">Privacidad y cero sustos</h2>
+        <p class="text-stibios-dim mt-4 leading-relaxed">
+          Una web gratuita que manda correos a gente que no la conoce tiene que ser muy cuidadosa. Estas son las decisiones que tomé.
+        </p>
+        <ul class="flex flex-wrap gap-1.5 mt-6" aria-label="Tecnologías">
+          {stack.map((t) => (
+            <li class="px-2 py-0.5 rounded-md text-[11px] font-mono text-stibios-dim bg-stibios-bg border border-stibios-border">{t}</li>
+          ))}
+        </ul>
+      </div>
+      <ul class="lg:col-span-2 grid grid-cols-1 gap-3">
+        {decisiones.map((d, i) => (
+          <li class="flex items-start gap-3 bg-stibios-surface border border-stibios-border rounded-xl p-4">
+            {i < 2 ? <Lock size={18} className="text-stibios-accent-text shrink-0 mt-0.5" aria-hidden="true" /> : <ShieldCheck size={18} className="text-stibios-accent-text shrink-0 mt-0.5" aria-hidden="true" />}
+            <span class="text-sm text-stibios-dim leading-relaxed">{d}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="py-20 px-4">
+    <div class="max-w-3xl mx-auto text-center bg-stibios-surface border border-stibios-border rounded-2xl p-8 md:p-12">
+      <h2 class="text-3xl font-bold text-white tracking-tighter">¿Tienes una idea de app así de concreta?</h2>
+      <p class="text-stibios-dim mt-4 leading-relaxed">
+        Una herramienta que resuelve una sola cosa y la resuelve bien. Si tienes una para tu negocio o tu comunidad, cuéntamela.
+      </p>
+      <div class="flex flex-col sm:flex-row justify-center gap-3 mt-8">
+        <a
+          href="/contacto/"
+          class="inline-flex items-center justify-center gap-2 min-h-11 px-6 rounded-lg bg-stibios-accent text-stibios-bg font-bold hover:bg-white transition-colors"
+        >
+          Cuéntame tu idea
+          <ArrowRight size={16} aria-hidden="true" />
+        </a>
+        <a
+          href="/proyectos/"
+          class="inline-flex items-center justify-center min-h-11 px-6 rounded-lg border border-stibios-border text-white font-bold hover:border-stibios-accent transition-colors"
+        >
+          Ver más proyectos
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <Footer />
+</Layout>

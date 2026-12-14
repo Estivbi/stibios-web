@@ -27,6 +27,10 @@
   --color-stibios-purple: #7C3AED;  /* Purple corporativo (vs #AD00FF neon) */
   --color-stibios-glow: #0891B2;    /* Azul profesional */
 
+  /* Variantes para texto pequeño sobre el fondo (contraste AA, ver DESIGN.md) */
+  --color-stibios-accent-text: #06B6D4;
+  --color-stibios-purple-text: #A78BFA;
+
   /* Animaciones Sutiles */
   --animate-cursor-blink: blink 1s step-end infinite;
   --animate-float: float 6s ease-in-out infinite;
