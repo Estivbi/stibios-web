@@ -25,7 +25,7 @@ export type EstadoProyecto = 'live' | 'beta' | 'dev' | 'idea';
 export type CategoriaProyecto =
   | 'destacado' // productos propios que más interesa posicionar
   | 'producto' // productos propios publicados
-  | 'hecho-para' // webs hechas para otras personas (sin cobrar, gente conocida)
+  | 'hecho-para' // webs desarrolladas para profesionales
   | 'ia' // proyectos de IA (también se enseñan en /agentes-ia/)
   | 'laboratorio'; // experimentos: 3D, visualización, juegos
 

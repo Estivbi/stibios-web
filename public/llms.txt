@@ -27,7 +27,7 @@ Productos propios:
 - PaddockData — guía de cada Gran Premio de F1.
 - Rankeame — concursos y rankings con amigos.
 
-Webs hechas para otras personas (sin cobrar): la web del escritor Custodio José Pérez, el portfolio de la estilista Patricia Moreno, el portfolio del ingeniero Alejandro Hernández y Victoria Revista.
+Webs y portfolios desarrollados para profesionales: la web del escritor Custodio José Pérez, el portfolio de la estilista Patricia Moreno, el portfolio del ingeniero Alejandro Hernández y Victoria Revista.
 
 IA: finanzas tiene un asistente de IA opcional que corre en local con Ollama. En desarrollo, sin versión pública: Influ IA (vídeo con tu cara y tu voz) y Stibios Agents (agentes para pequeños negocios). Carol explica la IA en Instagram con la serie «IA sin magia»: https://www.instagram.com/caroldev3/
 
@@ -69,7 +69,7 @@ R: Si tu negocio es un escaparate informativo, una plantilla bien configurada es
 - /servicios/mantenimiento-soporte/ → Mantenimiento y soporte de webs
 - /servicios/portfolios-personales/ → Portfolios personales para profesionales independientes
 - /agentes-ia/                      → Proyectos de IA (finanzas con IA local, Influ IA, Stibios Agents) y la serie «IA sin magia»
-- /proyectos/                       → Todos los proyectos: productos propios, webs hechas para otras personas, IA y laboratorio
+- /proyectos/                       → Todos los proyectos: productos propios, webs para profesionales, IA y laboratorio
 - /proyectos/amigo-invisible/       → Amigo Invisible: sorteo online gratis y sin registro
 - /proyectos/finanzas/              → finanzas: app de finanzas personales 100% local, open source (MIT)
 - /sobre-mi/                        → Sobre Carolina, fundadora de Stibios Labs
