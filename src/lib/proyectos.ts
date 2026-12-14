@@ -19,6 +19,7 @@ import influIa from '../assets/proyectos/influ-ia.jpg';
 import orbitas from '../assets/proyectos/orbitas.jpg';
 import jurassic from '../assets/proyectos/jurassic.jpg';
 import links from '../assets/proyectos/links.jpg';
+import instagramCaptura from '../assets/instagram-caroldev3.jpg';
 import stibiosAgents from '../assets/proyectos/stibios-agents.jpg';
 
 export type EstadoProyecto = 'live' | 'beta' | 'dev' | 'idea';
@@ -275,6 +276,11 @@ export const paginaDeLinks = {
 
 export const INSTAGRAM_URL = 'https://www.instagram.com/caroldev3/';
 export const INSTAGRAM_HANDLE = '@caroldev3';
+export const instagram = {
+  imagen: instagramCaptura,
+  imagenAlt:
+    'Perfil de Instagram @caroldev3, «Carol | IA y Programación»: serie IA sin magia con vídeos sobre la burbuja de la IA, ordenadores cuánticos y cifrado',
+};
 
 export const porCategoria = (categoria: CategoriaProyecto) =>
   proyectos.filter((p) => p.categoria === categoria);

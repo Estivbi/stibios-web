@@ -2,9 +2,10 @@
 import Layout from '../layouts/Layout.astro';
 import Footer from '../components/Footer.astro';
 import ProjectCard from '../components/ProjectCard.astro';
+import { Image } from 'astro:assets';
 import { ArrowRight, Instagram, Check, X } from 'lucide-react';
 import { SITE_URL, personRef } from '../lib/schema';
-import { proyectos, porCategoria, INSTAGRAM_HANDLE, INSTAGRAM_URL } from '../lib/proyectos';
+import { proyectos, porCategoria, instagram, INSTAGRAM_HANDLE, INSTAGRAM_URL } from '../lib/proyectos';
 
 const url = `${SITE_URL}/agentes-ia/`;
 const finanzas = proyectos.find((p) => p.slug === 'finanzas');
@@ -73,24 +74,27 @@ const noTiene = [
 
   <!-- Serie de Instagram -->
   <section class="px-4 pb-14" aria-labelledby="titulo-serie">
-    <div class="max-w-6xl mx-auto bg-stibios-surface border border-stibios-purple/30 rounded-2xl p-8 md:p-12 grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
-      <div class="md:col-span-2">
+    <div class="max-w-6xl mx-auto bg-stibios-surface border border-stibios-purple/30 rounded-2xl p-8 md:p-12 grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+      <div>
         <p class="font-mono text-xs uppercase tracking-widest text-stibios-purple-text mb-2">Serie · {INSTAGRAM_HANDLE}</p>
         <h2 id="titulo-serie" class="text-3xl md:text-4xl font-bold text-white tracking-tighter">IA sin magia</h2>
         <p class="text-stibios-dim mt-4 leading-relaxed">
           Vídeos en los que explico la IA y la programación sin humo: qué hay detrás de las herramientas
           que se ponen de moda y qué pueden hacer de verdad.
         </p>
+        <a
+          href={INSTAGRAM_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mt-6 inline-flex items-center justify-center gap-2 min-h-11 px-6 py-3 rounded-lg bg-stibios-purple text-white font-bold hover:bg-white hover:text-stibios-bg transition-colors focus-visible:outline-2 focus-visible:outline-stibios-purple-text focus-visible:outline-offset-2"
+        >
+          <Instagram size={18} aria-hidden="true" />
+          Ver la serie en Instagram
+        </a>
       </div>
-      <a
-        href={INSTAGRAM_URL}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="inline-flex items-center justify-center gap-2 min-h-11 px-6 py-3 rounded-lg bg-stibios-purple text-white font-bold hover:bg-white hover:text-stibios-bg transition-colors focus-visible:outline-2 focus-visible:outline-stibios-purple-text focus-visible:outline-offset-2"
-      >
-        <Instagram size={18} aria-hidden="true" />
-        Ver la serie en Instagram
-      </a>
+      <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" class=" block rounded-xl overflow-hidden border border-stibios-border hover:border-stibios-purple transition-colors focus-visible:outline-2 focus-visible:outline-stibios-purple-text focus-visible:outline-offset-2">
+          <Image src={instagram.imagen} alt={instagram.imagenAlt} widths={[640, 960, 1280]} sizes="(min-width: 1024px) 560px, 100vw" class="w-full h-auto" loading="lazy" />
+        </a>
     </div>
   </section>
 
