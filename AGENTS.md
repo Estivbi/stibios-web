@@ -49,7 +49,7 @@ Las carpetas se crean cuando el ticket que las necesita las introduce; no se ver
 
 ## Arquitectura
 
-Sin capas: es un sitio Astro generado estáticamente (SSG), sin API propia. Cada página en `src/pages/` compone componentes de `src/components/` y usa `src/layouts/Layout.astro` como shell común (meta tags, schema.org base, navbar, analytics). Las islas de React (`TerminalHero`, `ShareButtons`, `ReadingProgressBar`) son las únicas partes con hidratación en cliente; todo lo demás se renderiza en build.
+Sin capas: es un sitio Astro generado estáticamente (SSG), sin API propia. Cada página en `src/pages/` compone componentes de `src/components/` y usa `src/layouts/Layout.astro` como shell común (meta tags, schema.org base, navbar, analytics). Las islas de React (`ShareButtons`, `ReadingProgressBar`) son las únicas partes con hidratación en cliente; todo lo demás se renderiza en build.
 
 ## Entorno y comandos
 

@@ -1,98 +1,204 @@
 ---
+// Portada mixta: el negocio en el centro y dos pilares iguales (webs a medida y automatización con IA).
+// Sin promesas de resultados ni cifras que no salgan del catálogo (ver docs/specs/portada-mixta.md).
 import Layout from '../layouts/Layout.astro';
-import TerminalHero from '../components/TerminalHero';
 import Footer from '../components/Footer.astro';
 import StarsBackground from '../components/StarsBackground.astro';
-import QueHacemos from '../components/QueHacemos.astro';
 import ProyectosHome from '../components/ProyectosHome.astro';
-import ComoTrabajo from '../components/ComoTrabajo.astro';
-import IaSinMagia from '../components/IaSinMagia.astro';
-import { porCategoria, proyectosPublicados } from '../lib/proyectos';
-import { Picture } from 'astro:assets';
+import FaqAccordion from '../components/FaqAccordion.astro';
+import { Picture, Image } from 'astro:assets';
+import oficinaImg from '../assets/proyectos/stibios-agents.jpg';
 import heroBackgroundImage from '../assets/img2.jpg';
-
-// Cifras que salen del catálogo, no escritas a mano: se pueden comprobar.
+import { ArrowRight, Search, PenLine, BellRing, Clock, Globe, Bot } from 'lucide-react';
+import { porCategoria, proyectosPublicados } from '../lib/proyectos';
 const totalPublicados = proyectosPublicados.length;
 const totalHechosPara = porCategoria('hecho-para').length;
+
+const problemas = [
+  { icono: Search, texto: 'Tu web está anticuada o no la puedes cambiar sin llamar a nadie.' },
+  { icono: PenLine, texto: 'Sabes que tienes que buscar clientes nuevos, pero no hay hueco en la semana.' },
+  { icono: BellRing, texto: 'Los datos están repartidos en cinco herramientas y nadie los junta.' },
+  { icono: Clock, texto: 'Copiar y pegar se come las primeras horas de cada día.' },
+];
+
+const comparativa = [
+  ['Una web que nadie actualiza', 'Una web rápida y actual que puedes cambiar tú'],
+  ['Buscas negocios uno a uno en Google Maps', 'El agente te prepara una lista de los que no tienen web o la tienen anticuada, con un borrador de email'],
+  ['Un post te cuesta una tarde', 'Recibes un borrador con tu tono; lo revisas y lo publicas tú'],
+  ['Abres cada herramienta para saber cómo va todo', 'Un resumen por Telegram cada mañana'],
+];
+
+const pasos = [
+  { titulo: 'Me cuentas qué te frena', texto: 'Una web que no funciona, una tarea que repites cada semana. Hablas directamente conmigo.' },
+  { titulo: 'Te digo qué haría y cuánto cuesta', texto: 'Propuesta clara con alcance y precio. Si no necesitas IA, también te lo digo.' },
+  { titulo: 'Lo construyo y lo pruebas', texto: 'Ves versiones de prueba antes de publicar. Lo automático propone y tú apruebas.' },
+];
+
+const faqs = [
+  { q: '¿Necesito IA para mi negocio?', a: 'No siempre. Muchas veces basta con una buena web. Te digo cuál es tu caso antes de empezar.' },
+  { q: '¿La IA envía cosas en mi nombre?', a: 'No. El agente prepara y tú apruebas. Nada sale sin tu sí.' },
+  { q: '¿Qué pasa si se equivoca?', a: 'Lo ves antes de que salga. Nada irreversible ocurre sin ti.' },
+  { q: '¿Cuánto cuesta mantener un agente?', a: 'Depende de cuánto use el modelo. Te lo calculo antes de empezar.' },
+  { q: '¿Eres una agencia?', a: 'No: hablas directamente con quien lo construye.' },
+  { q: '¿El código y el dominio son míos?', a: 'Sí. Todo queda a tu nombre.' },
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+};
 ---
 
 <Layout
-    title="Desarrollo Web y Automatización con IA para Negocios"
-    description="Soy Carol, programadora full stack. Mira mis proyectos reales (webs, apps y herramientas con IA) y pídeme algo parecido para tu negocio, hablando directamente conmigo."
+  title="Webs a medida y automatización con IA | Stibios"
+  description="Webs a medida y automatización con IA para pymes de servicios. Hablas directamente con quien lo construye."
 >
-    
-    <StarsBackground />
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  <StarsBackground />
 
-    <section
-		id="inicio"
-		class="min-h-[80vh] flex flex-col justify-center relative"
-		aria-label="Hero"
-	>
-		{/* Hero background: AVIF/WebP responsive, high priority because it is the LCP */}
-		<Picture
-			src={heroBackgroundImage}
-			alt=""
-			formats={['avif', 'webp']}
-			width={1920}
-			widths={[640, 960, 1280, 1920]}
-			sizes="100vw"
-			loading="eager"
-			fetchpriority="high"
-			class="absolute inset-0 w-full h-full object-cover object-top z-0"
-			pictureAttributes={{ class: 'contents' }}
-		/>
-		{/* Dark overlay so text stays readable */}
-		<div class="absolute inset-0 bg-stibios-bg/75 z-0"></div>
-		{/* Gradient fade at the bottom to blend into the next section */}
-		<div class="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-stibios-bg to-transparent z-0"></div>
+  <section id="inicio" class="min-h-[80vh] flex flex-col justify-center relative" aria-label="Hero">
+    <Picture src={heroBackgroundImage} alt="" formats={['avif', 'webp']} width={1920} widths={[640, 960, 1280, 1920]} sizes="100vw" loading="eager" fetchpriority="high" class="absolute inset-0 w-full h-full object-cover object-top z-0" pictureAttributes={{ class: 'contents' }} />
+    <div class="absolute inset-0 bg-stibios-bg/80 z-0"></div>
+    <div class="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-stibios-bg to-transparent z-0"></div>
 
-		{/* Static SSR content — visible immediately to crawlers */}
-		<div class="relative z-10 w-full max-w-5xl mx-auto px-4 text-center flex flex-col items-center pt-48">
-			{/* Positioning pill */}
-			<div class="inline-flex items-center gap-2 text-stibios-accent-text text-xs font-mono mb-8 border border-stibios-accent/20 px-4 py-1.5 rounded-full bg-stibios-accent/5">
-				<div class="w-1.5 h-1.5 rounded-full bg-stibios-accent motion-safe:animate-pulse"></div>
-				Carol · programadora full stack · Stibios Labs
-			</div>
+    <div class="relative z-10 w-full max-w-5xl mx-auto px-4 text-center flex flex-col items-center pt-40">
+      <div class="inline-flex items-center gap-2 text-stibios-purple-text text-xs font-mono mb-8 border border-stibios-purple/30 px-4 py-1.5 rounded-full bg-stibios-purple/10">
+        <div class="w-1.5 h-1.5 rounded-full bg-stibios-purple"></div>
+        Webs y automatización con IA para pymes de servicios
+      </div>
 
-			<h1 class="text-5xl md:text-8xl font-bold mb-6 tracking-tighter leading-[1.1] md:leading-[1.1]">
-				<span class="block text-white">Mira lo que construyo.</span>
-				<span class="block text-transparent bg-clip-text bg-gradient-to-r from-stibios-accent via-stibios-purple to-stibios-accent bg-[length:200%_auto] motion-safe:animate-shimmer pb-2">
-					Pídeme el tuyo.
-				</span>
-			</h1>
+      <h1 class="text-4xl md:text-7xl font-bold mb-6 tracking-tighter leading-[1.1]">
+        <span class="block text-white">Webs a medida y automatización con IA.</span>
+        <span class="block text-transparent bg-clip-text bg-gradient-to-r from-stibios-accent via-stibios-purple to-stibios-accent pb-2">De principio a fin, con la misma persona.</span>
+      </h1>
 
-			<p class="text-stibios-dim text-lg md:text-xl max-w-2xl mb-10 leading-relaxed text-center mx-auto">
-				Hago webs para negocios, portfolios y productos a medida, también con IA.
-				Aquí tienes mis proyectos reales: si quieres algo parecido, hablas directamente conmigo.
-			</p>
+      <p class="text-stibios-dim text-lg md:text-xl max-w-2xl mb-10 leading-relaxed">
+        Hago la web de tu negocio y automatizo las tareas que repites cada semana.
+        Hablas directamente con quien lo construye.
+      </p>
 
-			{/* Datos comprobables: salen de src/lib/proyectos.ts */}
-			<div class="flex flex-wrap justify-center gap-8 mb-12 font-mono text-xs text-stibios-dim">
-				<div class="flex flex-col items-center gap-1">
-					<span class="text-white text-2xl font-bold">{totalPublicados}</span>
-					<span>proyectos publicados</span>
-				</div>
-				<div class="w-px h-10 bg-stibios-border self-center hidden sm:block"></div>
-				<div class="flex flex-col items-center gap-1">
-					<span class="text-stibios-accent-text text-2xl font-bold">{totalHechosPara}</span>
-					<span>webs para profesionales</span>
-				</div>
-				<div class="w-px h-10 bg-stibios-border self-center hidden sm:block"></div>
-				<div class="flex flex-col items-center gap-1">
-					<span class="text-stibios-purple-text text-2xl font-bold">1</span>
-					<span>persona: yo</span>
-				</div>
-			</div>
+      <div class="flex flex-col sm:flex-row gap-4 mb-12">
+        <a href="/contacto/" class="inline-flex items-center justify-center gap-2 min-h-11 px-6 rounded-lg bg-stibios-accent text-stibios-bg font-bold">Cuéntame qué necesitas <ArrowRight size={16} aria-hidden="true" /></a>
+        <a href="#proyectos" class="inline-flex items-center justify-center gap-2 min-h-11 px-6 rounded-lg border border-stibios-border text-white">Ver lo que he construido</a>
+      </div>
 
-			{/* Interactive buttons island — hydrated only when browser is idle */}
-			<TerminalHero client:idle />
-		</div>
-	</section>
+      <div class="flex flex-wrap justify-center gap-8 font-mono text-xs text-stibios-dim">
+        <div class="flex flex-col items-center gap-1"><span class="text-white text-2xl font-bold">{totalPublicados}</span><span>proyectos publicados</span></div>
+        <div class="w-px h-10 bg-stibios-border self-center hidden sm:block"></div>
+        <div class="flex flex-col items-center gap-1"><span class="text-stibios-accent-text text-2xl font-bold">{totalHechosPara}</span><span>webs para profesionales</span></div>
+        <div class="w-px h-10 bg-stibios-border self-center hidden sm:block"></div>
+        <div class="flex flex-col items-center gap-1"><span class="text-stibios-purple-text text-2xl font-bold">1</span><span>persona de principio a fin</span></div>
+      </div>
+    </div>
+  </section>
 
-	<QueHacemos />
-	<ProyectosHome />
-	<ComoTrabajo />
-	<IaSinMagia />
-	<Footer />
+  <section class="py-20 md:py-28 px-4" aria-labelledby="t-pilares">
+    <div class="max-w-6xl mx-auto">
+      <p class="font-mono text-xs uppercase tracking-widest text-stibios-accent-text mb-3">Qué hago</p>
+      <h2 id="t-pilares" class="text-3xl md:text-5xl font-bold text-white tracking-tighter mb-12">Dos cosas que hago</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <a href="/servicios/web-para-negocios/" class="group bg-stibios-surface border border-stibios-border hover:border-stibios-accent/50 transition-all duration-300 rounded-2xl p-8 flex flex-col gap-4">
+          <Globe size={28} class="text-stibios-accent" aria-hidden="true" />
+          <h3 class="text-2xl font-bold text-white">Webs a medida</h3>
+          <p class="text-stibios-dim leading-relaxed">Rápidas, cuidadas para Google y fáciles de mantener. Para negocios, profesionales y productos a medida.</p>
+          <span class="font-mono text-sm text-stibios-accent-text inline-flex items-center gap-2">/servicios <ArrowRight size={14} aria-hidden="true" /></span>
+        </a>
+        <a href="/agentes-ia/" class="group bg-stibios-surface border border-stibios-border hover:border-stibios-purple/50 transition-all duration-300 rounded-2xl p-8 flex flex-col gap-4">
+          <Bot size={28} class="text-stibios-purple-text" aria-hidden="true" />
+          <h3 class="text-2xl font-bold text-white">Automatización con IA</h3>
+          <p class="text-stibios-dim leading-relaxed">Agentes que preparan listas de posibles clientes, borradores de contenido e informes. Proponen y tú apruebas.</p>
+          <span class="font-mono text-sm text-stibios-purple-text inline-flex items-center gap-2">/agentes-ia <ArrowRight size={14} aria-hidden="true" /></span>
+        </a>
+      </div>
+    </div>
+  </section>
 
+  <section class="py-20 md:py-28 px-4 border-t border-stibios-border/60" aria-labelledby="t-problema">
+    <div class="max-w-6xl mx-auto">
+      <p class="font-mono text-xs uppercase tracking-widest text-stibios-accent-text mb-3">El problema</p>
+      <h2 id="t-problema" class="text-3xl md:text-5xl font-bold text-white tracking-tighter mb-12">Un lunes cualquiera</h2>
+      <ul class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        {problemas.map(({ icono: Icono, texto }) => (
+          <li class="bg-stibios-surface border border-stibios-border rounded-2xl p-6 flex flex-col gap-4">
+            <Icono size={22} class="text-stibios-accent" aria-hidden="true" />
+            <p class="text-stibios-dim leading-relaxed">{texto}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="py-20 md:py-28 px-4 border-t border-stibios-border/60" aria-labelledby="t-comparativa">
+    <div class="max-w-6xl mx-auto">
+      <p class="font-mono text-xs uppercase tracking-widest text-stibios-accent-text mb-3">La diferencia</p>
+      <h2 id="t-comparativa" class="text-3xl md:text-5xl font-bold text-white tracking-tighter mb-12">Antes y después</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="rounded-2xl border border-stibios-border p-6 md:p-8">
+          <p class="font-mono text-xs uppercase tracking-widest text-stibios-dim mb-6">Hoy</p>
+          <ul class="flex flex-col gap-5">{comparativa.map(([sin]) => <li class="text-stibios-dim leading-relaxed">✕ {sin}</li>)}</ul>
+        </div>
+        <div class="rounded-2xl border border-stibios-accent/50 bg-stibios-accent/5 p-6 md:p-8">
+          <p class="font-mono text-xs uppercase tracking-widest text-stibios-accent-text mb-6">Con Stibios</p>
+          <ul class="flex flex-col gap-5">{comparativa.map(([, con]) => <li class="text-white leading-relaxed">✓ {con}</li>)}</ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="proyectos" class="border-t border-stibios-border/60">
+    <ProyectosHome />
+  </div>
+
+
+  <section id="oficina" class="py-20 md:py-28 px-4 border-t border-stibios-border/60" aria-labelledby="t-oficina">
+    <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-5 gap-10 items-center">
+      <div class="lg:col-span-2">
+        <p class="font-mono text-xs uppercase tracking-widest text-stibios-purple-text mb-3">Oficina de agentes</p>
+        <h2 id="t-oficina" class="text-3xl md:text-5xl font-bold text-white tracking-tighter mb-6">Tus agentes, a la vista</h2>
+        <p class="text-stibios-dim leading-relaxed mb-6">Así superviso mis propios agentes de IA: una oficina en 2D o 3D donde cada uno tiene su mesa. Puedes tener la tuya.</p>
+        <ul class="flex flex-col gap-3 text-stibios-dim">
+          <li><span class="font-mono text-stibios-accent-text mr-2">●</span>Ves de un vistazo quién está trabajando y en qué proyecto.</li>
+          <li><span class="font-mono text-stibios-accent-text mr-2">●</span>Cuando un agente necesita tu aprobación, levanta la mano y te avisa por Telegram.</li>
+          <li><span class="font-mono text-stibios-accent-text mr-2">●</span>Funciona en el móvil como app y nunca guarda el contenido de tus conversaciones.</li>
+        </ul>
+      </div>
+      <figure class="lg:col-span-3 rounded-2xl overflow-hidden border border-stibios-purple/40">
+        <Image src={oficinaImg} alt="Oficina virtual 3D de Stibios Agents: despacho de Carol, sala de juntas y mesas de agentes agrupadas por herramienta" widths={[640, 960, 1280]} sizes="(min-width: 1024px) 60vw, 100vw" class="w-full h-auto" />
+      </figure>
+    </div>
+  </section>
+
+  <section class="py-20 md:py-28 px-4 border-t border-stibios-border/60" aria-labelledby="t-como">
+    <div class="max-w-6xl mx-auto">
+      <p class="font-mono text-xs uppercase tracking-widest text-stibios-accent-text mb-3">Cómo trabajo</p>
+      <h2 id="t-como" class="text-3xl md:text-5xl font-bold text-white tracking-tighter mb-12">De la idea a algo que funciona</h2>
+      <ol class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        {pasos.map((paso, i) => (
+          <li class="bg-stibios-surface border border-stibios-border rounded-2xl p-6 flex flex-col gap-3">
+            <span class="font-mono text-sm text-stibios-accent-text">{String(i + 1).padStart(2, '0')}</span>
+            <h3 class="text-lg font-bold text-white">{paso.titulo}</h3>
+            <p class="text-sm text-stibios-dim leading-relaxed">{paso.texto}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="py-20 md:py-28 px-4 border-t border-stibios-border/60" aria-labelledby="t-faq">
+    <div class="max-w-3xl mx-auto">
+      <p class="font-mono text-xs uppercase tracking-widest text-stibios-accent-text mb-3">Preguntas frecuentes</p>
+      <h2 id="t-faq" class="text-3xl md:text-5xl font-bold text-white tracking-tighter mb-10">Lo que suele preguntarse</h2>
+      <FaqAccordion items={faqs} />
+    </div>
+  </section>
+
+  <section class="py-20 px-4 border-t border-stibios-border/60">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-start sm:items-center gap-4 bg-stibios-surface/60 border border-stibios-border rounded-2xl p-6 md:p-8">
+      <p class="text-white text-lg font-bold flex-1">¿Tienes una web pendiente o una tarea que no quieres volver a hacer a mano?</p>
+      <a href="/contacto/" class="inline-flex items-center gap-2 min-h-11 px-6 rounded-lg bg-stibios-accent text-stibios-bg font-bold">Cuéntamela <ArrowRight size={16} aria-hidden="true" /></a>
+    </div>
+  </section>
+
+  <Footer />
 </Layout>
